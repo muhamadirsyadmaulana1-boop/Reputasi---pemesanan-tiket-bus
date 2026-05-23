@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <title>Favorit | BusKu - Pesan Tiket Bus Online</title>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Filled:opsz,wght,FILL,GRAD@20..48,400,1,0&display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#e1e2e4",
+            "on-primary-container": "#c4d2ff",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#321200",
+            "on-background": "#191c1e",
+            "surface-container-highest": "#e1e2e4",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed": "#ffdbc8",
+            "inverse-surface": "#2e3132",
+            "surface-bright": "#f8f9fb",
+            "on-error-container": "#93000a",
+            "background": "#f8f9fb",
+            "tertiary-fixed": "#d8e2ff",
+            "on-surface-variant": "#434654",
+            "on-primary-fixed": "#001848",
+            "on-tertiary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#d9dadc",
+            "surface-container-high": "#e7e8ea",
+            "secondary": "#994700",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#592600",
+            "tertiary-fixed-dim": "#b4c6f3",
+            "surface-container-low": "#f3f4f6",
+            "surface": "#f8f9fb",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#35466c",
+            "inverse-primary": "#b2c5ff",
+            "on-surface": "#191c1e",
+            "tertiary": "#314368",
+            "outline-variant": "#c3c6d6",
+            "outline": "#737685",
+            "surface-tint": "#0c56d0",
+            "on-primary-fixed-variant": "#0040a2",
+            "on-tertiary-fixed": "#051a3e",
+            "surface-container": "#edeef0",
+            "primary-fixed": "#dae2ff",
+            "primary-container": "#0052cc",
+            "secondary-container": "#fb7800",
+            "on-secondary-fixed-variant": "#753400",
+            "primary-fixed-dim": "#b2c5ff",
+            "secondary-fixed-dim": "#ffb68b",
+            "primary": "#003d9b",
+            "on-tertiary-container": "#c1d2ff",
+            "inverse-on-surface": "#f0f1f3",
+            "tertiary-container": "#495a81",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "container-max": "1200px",
+            lg: "24px",
+            sm: "12px",
+            md: "16px",
+            base: "8px",
+            gutter: "24px",
+            xs: "4px",
+            "margin-mobile": "16px",
+            xl: "40px"
+          },
+          fontFamily: {
+            "body-md": ["Inter", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "headline-sm": ["Inter", "sans-serif"],
+            "headline-lg": ["Inter", "sans-serif"],
+            "headline-md": ["Inter", "sans-serif"],
+            "display-sm": ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "body-md": ["14px", { lineHeight: "1.5" }],
+            "label-md": ["12px", { lineHeight: "1.4" }],
+            "label-sm": ["11px", { lineHeight: "1.3" }],
+            "headline-sm": ["16px", { lineHeight: "1.4", fontWeight: "700" }],
+            "headline-md": ["20px", { lineHeight: "1.4", fontWeight: "700" }],
+            "headline-lg": ["24px", { lineHeight: "1.4", fontWeight: "700" }],
+            "display-sm": ["28px", { lineHeight: "1.3", fontWeight: "700" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-filled {
+      font-family: 'Material Symbols Filled';
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+  <!-- Sidebar Navigation -->
+  <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest dark:bg-surface-dim border-r border-outline-variant dark:border-outline flex flex-col z-50 overflow-y-auto">
+    <div class="p-lg">
+      <div class="flex items-center gap-sm">
+        <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center">
+          <span class="text-on-primary font-bold text-lg">B</span>
+        </div>
+        <span class="font-headline-md text-headline-md text-primary">BusKu</span>
+      </div>
+    </div>
+    <nav class="flex-1 flex flex-col gap-xs px-sm">
+      <a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="../beranda_busku/code.html">
+        <span class="material-symbols-outlined" data-icon="home">home</span>
+        <span class="font-label-md text-label-md">Beranda</span>
+      </a>
+      <a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="../cari_tiket_busku/code.html">
+        <span class="material-symbols-outlined" data-icon="search">search</span>
+        <span class="font-label-md text-label-md">Cari Tiket</span>
+      </a>
+      <a class="flex items-center gap-md py-sm px-md rounded-lg text-primary dark:text-inverse-primary font-bold border-r-4 border-secondary bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="./code.html">
+        <span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+        <span class="font-label-md text-label-md">Favorit</span>
+      </a>
+      <a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="../pesanan_saya_busku/code.html">
+        <span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+        <span class="font-label-md text-label-md">Pesanan Saya</span>
+      </a>
+      <a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="/stitch_busku_ticket_booking_system/profil_akun_busku/code.html">
+        <span class="material-symbols-outlined" data-icon="settings">settings</span>
+        <span class="font-label-md text-label-md">Pengaturan</span>
+      </a>
+    </nav>
+    <div class="mt-auto p-sm">
+      <a href="/stitch_busku_ticket_booking_system/profil_akun_busku/code.html" class="w-full inline-flex justify-center bg-primary-container text-on-primary-container py-md rounded-xl font-bold hover:opacity-90 active:scale-95 transition-all">
+        Akun
+      </a>
+    </div>
+  </aside>
+
+  <!-- TopAppBar -->
+  <header class="fixed top-0 right-0 left-64 h-16 bg-surface-container-lowest dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex items-center justify-between px-gutter w-full z-40">
+    <div>
+      <span class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">Favorit Saya</span>
+    </div>
+    <button id="refreshFavoritesBtn" class="bg-primary text-on-primary px-lg py-sm rounded-full font-label-md hover:bg-primary/90 transition">Muat Ulang</button>
+  </header>
+
+  <main class="ml-64 pt-24 pb-xl px-gutter max-w-7xl mx-auto">
+    <section class="rounded-3xl border border-outline-variant bg-surface-container-lowest p-lg shadow-sm">
+      <div class="flex flex-col gap-md md:flex-row md:items-center md:justify-between mb-lg">
+        <div>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Favorit Saya</h2>
+          <p class="text-on-surface-variant font-body-md">Lihat rute yang sudah Anda tandai sebagai favorit.</p>
+        </div>
+        <a href="../cari_tiket_busku/code.html" class="inline-flex items-center gap-xs bg-primary text-on-primary px-lg py-md rounded-xl font-label-md hover:bg-primary/90 transition">
+          <span class="material-symbols-outlined">search</span>
+          Cari Tiket</a>
+      </div>
+
+      <div id="loadingState" class="py-lg text-on-surface-variant">Memuat favorit...</div>
+
+      <div id="emptyState" class="hidden rounded-3xl border border-dashed border-outline-variant bg-surface-container p-lg text-center">
+        <span class="material-symbols-outlined text-[48px] text-on-surface-variant">favorite_border</span>
+        <p class="font-headline-sm text-headline-sm mt-md text-on-surface">Belum ada favorit</p>
+        <p class="text-on-surface-variant mt-xs">Tambahkan rute dari halaman Cari Tiket untuk menyimpannya di sini.</p>
+        <a href="../cari_tiket_busku/code.html" class="inline-flex mt-lg bg-primary text-on-primary px-lg py-md rounded-xl font-label-md hover:bg-primary/90 transition">Cari Tiket</a>
+      </div>
+
+      <div id="favoritesContainer" class="grid grid-cols-1 gap-lg"></div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = '/stitch_busku_ticket_booking_system/backend/api';
+
+    // Toast helpers
+    function createToastContainer() {
+      const container = document.getElementById('toastContainer') || document.createElement('div');
+      container.id = 'toastContainer';
+      container.className = 'fixed bottom-6 right-6 z-50 space-y-3 flex flex-col max-w-sm';
+      if (!document.getElementById('toastContainer')) document.body.appendChild(container);
+      return container;
+    }
+
+    function showToast(message, duration = 3000) {
+      const toastContainer = createToastContainer();
+      const toast = document.createElement('div');
+      toast.className = 'bg-white border border-gray-200 text-gray-900 px-4 py-2 rounded-xl shadow-md flex items-center gap-3';
+      toast.innerHTML = `<span class="material-symbols-outlined text-secondary">check_circle</span><div>${message}</div>`;
+      toastContainer.appendChild(toast);
+      setTimeout(() => { toast.remove(); }, duration);
+    }
+
+    // Load favorites on page load
+    window.addEventListener('load', () => {
+      loadFavorites();
+      const refreshBtn = document.getElementById('refreshFavoritesBtn');
+      if (refreshBtn) refreshBtn.addEventListener('click', loadFavorites);
+    });
+
+    async function loadFavorites() {
+      try {
+        const response = await fetch(`${API_BASE}/get_favorites.php`);
+        const result = await response.json();
+
+        const container = document.getElementById('favoritesContainer');
+        const loadingState = document.getElementById('loadingState');
+        const emptyState = document.getElementById('emptyState');
+
+        if (response.status === 401) {
+          window.location.href = '/stitch_busku_ticket_booking_system/landing_login_busku/code.html';
+          return;
+        }
+
+        loadingState.classList.add('hidden');
+
+        if (!result.success || result.data.length === 0) {
+          emptyState.classList.remove('hidden');
+          container.innerHTML = '';
+          return;
+        }
+
+        container.innerHTML = '';
+        emptyState.classList.add('hidden');
+
+        result.data.forEach(favorite => {
+          const card = createFavoriteCard(favorite);
+          container.appendChild(card);
+        });
+      } catch (error) {
+        console.error('Failed to load favorites:', error);
+        const loadingState = document.getElementById('loadingState');
+        if (loadingState) loadingState.innerHTML = '<p class="text-error">Gagal memuat favorit</p>';
+      }
+    }
+
+    function createFavoriteCard(favorite) {
+      const card = document.createElement('div');
+      card.id = `favorite-card-${favorite.favorite_id}`;
+      card.className = 'bg-surface-container-lowest rounded-2xl p-lg border border-outline-variant hover:shadow-lg transition-shadow';
+      
+      const distance = favorite.distance || '-';
+      const duration = favorite.estimated_duration ? Math.round(favorite.estimated_duration / 60) : '-';
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between mb-md">
+          <div class="flex-1">
+            <p class="text-label-sm text-on-surface-variant mb-xs">Rute Favorit</p>
+            <h3 class="font-headline-md text-headline-md text-on-surface">${favorite.origin} → ${favorite.destination}</h3>
+          </div>
+          <button onclick="removeFavorite(event, ${favorite.favorite_id})" class="material-symbols-outlined text-error hover:bg-error/10 p-2 rounded-full transition-colors">close</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-md py-md border-y border-outline-variant">
+          <div>
+            <p class="text-label-sm text-on-surface-variant">Jarak</p>
+            <p class="font-label-md text-on-surface">${distance} km</p>
+          </div>
+          <div>
+            <p class="text-label-sm text-on-surface-variant">Durasi</p>
+            <p class="font-label-md text-on-surface">~${duration} jam</p>
+          </div>
+        </div>
+
+        <div class="mt-md">
+          <a href="../cari_tiket_busku/code.html" class="block text-center bg-primary text-on-primary px-lg py-md rounded-xl font-label-md hover:bg-primary/90 transition">
+            <span class="material-symbols-outlined mr-xs text-[18px] align-middle">search</span>
+            Cari Tiket Rute Ini
+          </a>
+        </div>
+      `;
+
+      return card;
+    }
+
+    async function removeFavorite(e, favoriteId) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      if (!confirm('Hapus dari favorit?')) return;
+
+      try {
+        const response = await fetch(`${API_BASE}/remove_favorite.php`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ favorite_id: favoriteId })
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          const card = document.getElementById(`favorite-card-${favoriteId}`);
+          if (card) card.remove();
+          if (typeof showToast === 'function') showToast('Favorit dihapus');
+        } else {
+          console.warn('Remove favorite failed:', result);
+          if (typeof showToast === 'function') showToast(result.message || 'Gagal menghapus favorit');
+        }
+      } catch (error) {
+        console.error('Failed to remove favorite:', error);
+        if (typeof showToast === 'function') showToast('Gagal menghapus favorit');
+      }
+    }
+  </script>
+</body>
+</html>
+

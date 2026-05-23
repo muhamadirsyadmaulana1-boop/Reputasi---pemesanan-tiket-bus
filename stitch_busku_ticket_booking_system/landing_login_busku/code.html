@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<title>Login | BusKu - Pesan Tiket Bus Online</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e1e2e4",
+                    "on-primary-container": "#c4d2ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#321200",
+                    "on-background": "#191c1e",
+                    "surface-container-highest": "#e1e2e4",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#ffdbc8",
+                    "inverse-surface": "#2e3132",
+                    "surface-bright": "#f8f9fb",
+                    "on-error-container": "#93000a",
+                    "background": "#f8f9fb",
+                    "tertiary-fixed": "#d8e2ff",
+                    "on-surface-variant": "#434654",
+                    "on-primary-fixed": "#001848",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#d9dadc",
+                    "surface-container-high": "#e7e8ea",
+                    "secondary": "#994700",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#592600",
+                    "tertiary-fixed-dim": "#b4c6f3",
+                    "surface-container-low": "#f3f4f6",
+                    "surface": "#f8f9fb",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#35466c",
+                    "inverse-primary": "#b2c5ff",
+                    "on-surface": "#191c1e",
+                    "tertiary": "#314368",
+                    "outline-variant": "#c3c6d6",
+                    "outline": "#737685",
+                    "surface-tint": "#0c56d0",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "on-tertiary-fixed": "#051a3e",
+                    "surface-container": "#edeef0",
+                    "primary-fixed": "#dae2ff",
+                    "primary-container": "#0052cc",
+                    "secondary-container": "#fb7800",
+                    "on-secondary-fixed-variant": "#753400",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "secondary-fixed-dim": "#ffb68b",
+                    "primary": "#003d9b",
+                    "on-tertiary-container": "#c1d2ff",
+                    "inverse-on-surface": "#f0f1f3",
+                    "tertiary-container": "#495a81",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1200px",
+                    "lg": "24px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+  body { font-family: Inter, sans-serif; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="min-h-screen text-on-background font-body-md" style="background-image: url('https://images.pexels.com/photos/29381892/pexels-photo-29381892.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1080&w=1920'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; background-color: #0f172a;">
+<div class="relative min-h-screen before:absolute before:inset-0 before:bg-black/50">
+  <div class="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 py-12">
+    <div class="text-center mb-10 max-w-2xl">
+      <h1 class="text-4xl md:text-5xl font-black text-white drop-shadow-lg">Login BusKu</h1>
+      <p class="mt-3 text-sm md:text-base text-white/80 max-w-xl mx-auto">Masuk ke akun Anda untuk melanjutkan pemesanan tiket dengan cepat dan aman.</p>
+    </div>
+    <div class="w-full max-w-2xl rounded-[2rem] bg-white/95 shadow-2xl backdrop-blur-lg overflow-hidden border border-white/40">
+      <div class="p-8">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-on-surface">Masuk ke Akun Anda</h2>
+          <p class="text-on-surface-variant mt-2">Gunakan email dan password yang sudah terdaftar di BusKu.</p>
+        </div>
+        <div class="rounded-3xl border border-outline-variant bg-surface p-6 shadow-sm">
+          <form id="loginForm" class="space-y-4" method="POST" action="/stitch_busku_ticket_booking_system/backend/auth/login.php">
+            <div>
+              <label for="loginEmail" class="block text-sm font-medium text-on-surface mb-2">Email</label>
+              <input id="loginEmail" name="email" type="email" required class="w-full rounded-xl border border-outline-variant px-4 py-3 focus:ring-2 focus:ring-primary/30" placeholder="Masukkan email" />
+            </div>
+            <div>
+              <label for="loginPassword" class="block text-sm font-medium text-on-surface mb-2">Password</label>
+              <input id="loginPassword" name="password" type="password" required class="w-full rounded-xl border border-outline-variant px-4 py-3 focus:ring-2 focus:ring-primary/30" placeholder="Masukkan password" />
+            </div>
+            <button type="submit" class="w-full rounded-2xl bg-primary px-4 py-3 font-semibold text-on-primary hover:opacity-90 transition">Masuk</button>
+          </form>
+          <p class="mt-6 text-sm text-on-surface-variant">Belum punya akun? <a href="../landing_register_busku/code.html" class="text-primary font-semibold hover:text-primary/90">Daftar</a></p>
+          <p class="mt-3 text-xs text-on-surface-variant">Buka halaman ini lewat server lokal, misalnya <a href="http://localhost/stitch_busku_ticket_booking_system/landing_login_busku/code.html" class="text-primary underline" target="_blank">http://localhost/stitch_busku_ticket_booking_system/landing_login_busku/code.html</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

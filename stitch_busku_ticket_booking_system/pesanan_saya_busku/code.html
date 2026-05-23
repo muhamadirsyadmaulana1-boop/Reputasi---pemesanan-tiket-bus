@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<title>Pesanan Saya | BusKu</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e1e2e4",
+                    "on-primary-container": "#c4d2ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#321200",
+                    "on-background": "#191c1e",
+                    "surface-container-highest": "#e1e2e4",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#ffdbc8",
+                    "inverse-surface": "#2e3132",
+                    "surface-bright": "#f8f9fb",
+                    "on-error-container": "#93000a",
+                    "background": "#f8f9fb",
+                    "tertiary-fixed": "#d8e2ff",
+                    "on-surface-variant": "#434654",
+                    "on-primary-fixed": "#001848",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#d9dadc",
+                    "surface-container-high": "#e7e8ea",
+                    "secondary": "#994700",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#592600",
+                    "tertiary-fixed-dim": "#b4c6f3",
+                    "surface-container-low": "#f3f4f6",
+                    "surface": "#f8f9fb",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#35466c",
+                    "inverse-primary": "#b2c5ff",
+                    "on-surface": "#191c1e",
+                    "tertiary": "#314368",
+                    "outline-variant": "#c3c6d6",
+                    "outline": "#737685",
+                    "surface-tint": "#0c56d0",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "on-tertiary-fixed": "#051a3e",
+                    "surface-container": "#edeef0",
+                    "primary-fixed": "#dae2ff",
+                    "primary-container": "#0052cc",
+                    "secondary-container": "#fb7800",
+                    "on-secondary-fixed-variant": "#753400",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "secondary-fixed-dim": "#ffb68b",
+                    "primary": "#003d9b",
+                    "on-tertiary-container": "#c1d2ff",
+                    "inverse-on-surface": "#f0f1f3",
+                    "tertiary-container": "#495a81",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1200px",
+                    "lg": "24px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.5", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ticket-perforation {
+            background-image: radial-gradient(circle at 10px 10px, transparent 10px, white 10px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- SideNavBar Shell -->
+<nav class="flex flex-col py-lg px-md gap-md bg-surface-container-lowest dark:bg-surface-dim h-screen w-64 fixed left-0 top-0 border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-display-lg text-display-lg font-black text-primary dark:text-inverse-primary leading-none">BusKu</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Solusi Perjalanan Anda</p>
+</div>
+<div class="flex flex-col gap-xs">
+<!-- Nav Items -->
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="../beranda_busku/code.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Beranda</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="../cari_tiket_busku/code.html">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md text-label-md">Cari Tiket</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="../favorit_pengaturan_busku/code.html">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-label-md text-label-md">Favorit</span>
+</a>
+<!-- Active State: Pesanan Saya -->
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-primary dark:text-inverse-primary font-bold border-r-4 border-secondary bg-surface-container-low" href="./code.html">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-md text-label-md">Pesanan Saya</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg transition-all duration-200 hover:bg-surface-container-low text-on-surface-variant hover:text-primary dark:hover:bg-surface-container-high cursor-pointer active:scale-95" href="/stitch_busku_ticket_booking_system/profil_akun_busku/code.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Pengaturan</span>
+</a>
+</div>
+<div class="mt-auto p-sm">
+<a href="/stitch_busku_ticket_booking_system/profil_akun_busku/code.html" class="w-full inline-flex justify-center bg-primary-container text-on-primary-container py-md rounded-xl font-bold active:scale-95 transition-transform">
+                Akun
+            </a>
+</div>
+</nav>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface-container-lowest dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex items-center justify-between px-gutter w-full z-40">
+  <div class="flex items-center gap-md">
+    <h2 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">Pesanan Saya</h2>
+  </div>
+  <div class="flex items-center gap-lg">
+    <button id="darkModeTogglePesanan" class="material-symbols-outlined text-on-surface-variant hover:text-primary p-2 transition-colors" data-icon="dark_mode" title="Toggle Dark Mode">dark_mode</button>
+  </div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-12 px-gutter min-h-screen">
+  <!-- Bento Grid Layout for Orders -->
+  <div class="max-w-[1200px] mx-auto">
+    <!-- Summary Bar -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
+      <div class="bg-primary-container/10 p-lg rounded-xl border border-primary-fixed flex items-center gap-lg">
+        <div class="bg-primary p-md rounded-lg text-on-primary">
+          <span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+        </div>
+        <div>
+          <p class="text-on-surface-variant font-label-md text-label-md">Tiket Aktif</p>
+          <h3 id="summaryActiveCount" class="font-headline-md text-headline-md text-primary">-</h3>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant flex items-center gap-lg">
+        <div class="bg-surface-container-high p-md rounded-lg text-on-surface-variant">
+          <span class="material-symbols-outlined" data-icon="history">history</span>
+        </div>
+        <div>
+          <p class="text-on-surface-variant font-label-md text-label-md">Total Pesanan</p>
+          <h3 id="summaryTotalCount" class="font-headline-md text-headline-md">-</h3>
+        </div>
+      </div>
+      <div class="bg-secondary-container/10 p-lg rounded-xl border border-secondary-fixed flex items-center gap-lg">
+        <div class="bg-secondary p-md rounded-lg text-on-secondary">
+          <span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+        </div>
+        <div>
+          <p class="text-on-surface-variant font-label-md text-label-md">Menunggu Bayar</p>
+          <h3 id="summaryPendingCount" class="font-headline-md text-headline-md text-secondary">-</h3>
+        </div>
+      </div>
+    </div>
+    <!-- Tabs Section -->
+    <div id="orderTabs" class="flex gap-lg border-b border-outline-variant mb-lg">
+      <button data-tab="all" class="pb-base border-b-2 border-primary text-primary font-bold px-base">Semua Pesanan</button>
+      <button data-tab="unpaid" class="pb-base text-on-surface-variant hover:text-primary px-base transition-colors">Belum Bayar</button>
+      <button data-tab="paid" class="pb-base text-on-surface-variant hover:text-primary px-base transition-colors">Selesai</button>
+      <button data-tab="cancelled" class="pb-base text-on-surface-variant hover:text-primary px-base transition-colors">Dibatalkan</button>
+    </div>
+    <!-- Orders Grid -->
+    <div id="ticketList" class="grid grid-cols-12 gap-lg">
+      <div class="col-span-12 bg-surface-container-lowest rounded-xl border border-outline-variant p-lg text-center text-on-surface-variant">
+        Memuat pesanan Anda...
+      </div>
+    </div>
+  </div>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-surface-container dark:bg-surface-container-highest w-full mt-auto border-t border-outline-variant dark:border-outline flex flex-col md:flex-row justify-between items-center py-md px-gutter ml-64 box-border">
+<div class="flex flex-col gap-xs">
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">BusKu</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">© 2024 BusKu Indonesia. Transportasi Aman dan Nyaman.</p>
+</div>
+<div class="flex gap-lg mt-md md:mt-0">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="#">Tentang Kami</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="#">Pusat Bantuan</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="#">Syarat &amp; Ketentuan</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="#">Kebijakan Privasi</a>
+</div>
+</footer>
+<!-- Dark Mode Script -->
+<script>
+function initDarkMode() {
+  const htmlElement = document.documentElement;
+  const darkModeToggle = document.getElementById('darkModeTogglePesanan');
+  
+  const isDarkMode = localStorage.getItem('darkMode') === 'true';
+  if (isDarkMode) htmlElement.classList.add('dark');
+  
+  function toggleDarkMode() {
+    const isDark = htmlElement.classList.toggle('dark');
+    localStorage.setItem('darkMode', isDark);
+  }
+  
+  if (darkModeToggle) darkModeToggle.addEventListener('click', toggleDarkMode);
+}
+
+let allBookings = [];
+let activeOrderTab = 'all';
+
+function setActiveOrderTab(tabName) {
+  activeOrderTab = tabName;
+  const tabs = document.querySelectorAll('#orderTabs button');
+  tabs.forEach(button => {
+    if (button.dataset.tab === tabName) {
+      button.classList.add('border-b-2', 'border-primary', 'text-primary', 'font-bold');
+      button.classList.remove('text-on-surface-variant');
+    } else {
+      button.classList.remove('border-b-2', 'border-primary', 'text-primary', 'font-bold');
+      button.classList.add('text-on-surface-variant');
+    }
+  });
+  renderBookings(allBookings, activeOrderTab);
+}
+
+function filterBookings(bookings, filter) {
+  if (filter === 'unpaid') {
+    return bookings.filter(b => b.payment_status === 'unpaid' || (b.status && b.status.toLowerCase().includes('unpaid')));
+  }
+  if (filter === 'paid') {
+    return bookings.filter(b => b.payment_status === 'paid' || (b.status && b.status.toLowerCase().includes('paid')) || (b.status && b.status.toLowerCase().includes('selesai')));
+  }
+  if (filter === 'cancelled') {
+    return bookings.filter(b => b.status && ['cancelled', 'canceled', 'dibatalkan'].includes(b.status.toLowerCase()));
+  }
+  return bookings;
+}
+
+function renderBookings(bookings, filter = 'all') {
+  const container = document.getElementById('ticketList');
+  const filtered = filterBookings(bookings, filter);
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="col-span-12 rounded-xl border border-outline-variant bg-surface-container-lowest p-lg text-center text-on-surface-variant">Tidak ada pesanan untuk filter ini.</div>';
+    return;
+  }
+
+  container.innerHTML = '';
+  filtered.forEach(booking => {
+    const card = document.createElement('div');
+    card.className = 'col-span-12 bg-surface-container-lowest rounded-xl border border-outline-variant p-lg shadow-sm';
+    const statusLabel = booking.payment_status === 'paid' ? 'SUDAH DIBAYAR' : booking.payment_status === 'unpaid' ? 'MENUNGGU PEMBAYARAN' : booking.status === 'cancelled' ? 'DIBATALKAN' : (booking.status || 'PROSES').toUpperCase();
+    const statusColor = booking.status === 'cancelled' ? 'bg-red-600 text-white' : booking.payment_status === 'paid' ? 'bg-emerald-600 text-white' : booking.payment_status === 'unpaid' ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface text-on-surface-variant';
+    const routeLabel = `${booking.origin_city} → ${booking.destination_city}`;
+    const departureDate = booking.departure_date ? new Date(booking.departure_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '-';
+    const seatCount = Array.isArray(booking.seat_numbers) ? booking.seat_numbers.length : (booking.seat_numbers ? booking.seat_numbers.toString().split(',').length : 0);
+
+    card.innerHTML = `
+      <div class="flex flex-col lg:flex-row gap-lg">
+        <div class="flex-1">
+          <div class="flex items-center justify-between gap-4 mb-md">
+            <div>
+              <p class="text-on-surface-variant text-label-sm">${routeLabel}</p>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">${booking.bus_name || 'BusKu'}</h3>
+              <p class="text-body-sm text-on-surface-variant">${booking.ticket_type || 'economy'} • ${seatCount} kursi</p>
+            </div>
+            <div class="inline-flex items-center rounded-full px-3 py-1 text-label-sm font-semibold ${statusColor}">${statusLabel}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-sm mb-md">
+            <div class="rounded-2xl bg-surface p-md">
+              <p class="text-label-sm text-on-surface-variant">Kode Booking</p>
+              <p class="font-bold text-on-surface">${booking.booking_code || '-'}</p>
+            </div>
+            <div class="rounded-2xl bg-surface p-md">
+              <p class="text-label-sm text-on-surface-variant">Tanggal Berangkat</p>
+              <p class="font-bold text-on-surface">${departureDate}</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-3xl bg-primary-container/10 p-lg flex flex-col justify-between min-w-[220px]">
+          <div>
+            <p class="text-label-sm text-on-surface-variant">Total Harga</p>
+            ${Number(booking.final_price || 0) > 0 && Number(booking.final_price) !== Number(booking.total_price) ? `
+            <p class="text-label-sm text-on-surface-variant line-through">Rp ${Number(booking.total_price || 0).toLocaleString('id-ID')}</p>
+            <p class="font-headline-sm text-headline-sm text-primary">Rp ${Number(booking.final_price || booking.total_price || 0).toLocaleString('id-ID')}</p>
+            <p class="text-label-sm text-secondary mt-xs">Diskon Rp ${Number((booking.total_price || 0) - (booking.final_price || booking.total_price || 0)).toLocaleString('id-ID')}</p>
+            ` : `
+            <p class="font-headline-sm text-headline-sm text-primary">Rp ${Number(booking.total_price || 0).toLocaleString('id-ID')}</p>
+            `}
+          </div>
+          <div class="space-y-2 action-buttons">
+            <button onclick="window.location.href='/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html'" class="w-full bg-primary text-on-primary py-sm rounded-xl font-semibold hover:opacity-90 transition-opacity">Lihat Rute</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    if (booking.status !== 'cancelled') {
+      const actionButtons = card.querySelector('.action-buttons');
+
+      if (booking.payment_status === 'unpaid') {
+        const bayarButton = document.createElement('button');
+        bayarButton.textContent = 'Bayar Sekarang';
+        bayarButton.className = 'w-full bg-secondary text-on-secondary py-sm rounded-xl font-semibold hover:opacity-90 transition-opacity';
+        bayarButton.addEventListener('click', async () => {
+          await updateBookingStatus(booking.id, 'pay');
+        });
+        actionButtons.appendChild(bayarButton);
+      }
+
+      const cancelButton = document.createElement('button');
+      cancelButton.textContent = 'Batalkan';
+      cancelButton.className = 'w-full bg-surface border border-outline-variant text-on-surface py-sm rounded-xl font-semibold hover:bg-surface-container-high transition-colors';
+      cancelButton.addEventListener('click', async () => {
+        if (confirm('Batalkan pesanan ini?')) {
+          await updateBookingStatus(booking.id, 'cancel');
+        }
+      });
+      actionButtons.appendChild(cancelButton);
+    }
+
+    container.appendChild(card);
+  });
+}
+
+function updateSummaryCounts() {
+  const summaryActive = document.getElementById('summaryActiveCount');
+  const summaryTotal = document.getElementById('summaryTotalCount');
+  const summaryPending = document.getElementById('summaryPendingCount');
+  const unpaid = allBookings.filter(b => b.payment_status === 'unpaid').length;
+  summaryActive.textContent = allBookings.length;
+  summaryTotal.textContent = allBookings.length;
+  summaryPending.textContent = unpaid;
+}
+
+async function updateBookingStatus(bookingId, action) {
+  const container = document.getElementById('ticketList');
+  const originalHtml = container.innerHTML;
+  try {
+    container.innerHTML = '<div class="col-span-12 rounded-xl border border-outline-variant bg-surface-container-lowest p-lg text-center text-on-surface-variant">Memperbarui status pesanan...</div>';
+    const response = await fetch('/stitch_busku_ticket_booking_system/backend/api/update_booking_status.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ booking_id: bookingId, action })
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      alert('Gagal memperbarui pesanan. ' + errorText);
+      container.innerHTML = originalHtml;
+      return;
+    }
+
+    const result = await response.json();
+    if (!result.success) {
+      alert(result.message || 'Gagal memperbarui pesanan.');
+      container.innerHTML = originalHtml;
+      return;
+    }
+
+    const updatedBooking = result.data;
+    const index = allBookings.findIndex(b => b.id === bookingId);
+    if (index !== -1) {
+      allBookings[index] = { ...allBookings[index], ...updatedBooking };
+    }
+
+    updateSummaryCounts();
+    renderBookings(allBookings, activeOrderTab);
+  } catch (error) {
+    console.error('Error updating booking:', error);
+    alert('Terjadi kesalahan saat memperbarui pesanan.');
+    container.innerHTML = originalHtml;
+  }
+}
+
+async function loadMyBookings() {
+  const container = document.getElementById('ticketList');
+  const summaryActive = document.getElementById('summaryActiveCount');
+  const summaryTotal = document.getElementById('summaryTotalCount');
+  const summaryPending = document.getElementById('summaryPendingCount');
+
+  container.innerHTML = '<div class="col-span-12 rounded-xl border border-outline-variant bg-surface-container-lowest p-lg text-center text-on-surface-variant">Memuat pesanan...</div>';
+
+  try {
+    const response = await fetch('/stitch_busku_ticket_booking_system/backend/api/get_user_bookings.php');
+    if (!response.ok) {
+      if (response.status === 401) {
+        window.location.href = '/stitch_busku_ticket_booking_system/landing_login_busku/code.html';
+        return;
+      }
+      container.innerHTML = '<div class="col-span-12 rounded-xl border border-outline-variant bg-surface-container-lowest p-lg text-center text-on-surface-variant">Tidak dapat memuat pesanan saat ini.</div>';
+      return;
+    }
+
+    const result = await response.json();
+    if (!result.success) {
+      container.innerHTML = '<div class="col-span-12 rounded-xl border border-outline-variant bg-surface-container-lowest p-lg text-center text-on-surface-variant">' + (result.message || 'Tidak dapat memuat pesanan.') + '</div>';
+      return;
+    }
+
+    allBookings = result.data || [];
+    const unpaid = allBookings.filter(b => b.payment_status === 'unpaid').length;
+    summaryActive.textContent = allBookings.length;
+    summaryTotal.textContent = allBookings.length;
+    summaryPending.textContent = unpaid;
+
+    if (allBookings.length === 0) {
+      container.innerHTML = '<div class="col-span-12 rounded-xl border border-outline-variant bg-surface-container-lowest p-lg text-center text-on-surface-variant">Anda belum memiliki pesanan. Silakan cari tiket dan pesan sekarang.</div>';
+      return;
+    }
+
+    renderBookings(allBookings, activeOrderTab);
+  } catch (error) {
+    console.error('Failed loading bookings:', error);
+    container.innerHTML = '<div class="col-span-12 rounded-xl border border-outline-variant bg-surface-container-lowest p-lg text-center text-on-surface-variant">Terjadi kesalahan saat memuat pesanan.</div>';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initDarkMode();
+  loadMyBookings();
+
+  const tabs = document.querySelectorAll('#orderTabs button');
+  tabs.forEach(button => {
+    button.addEventListener('click', () => {
+      setActiveOrderTab(button.dataset.tab);
+    });
+  });
+});
+</script>
+</body></html>

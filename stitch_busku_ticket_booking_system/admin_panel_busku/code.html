@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BusKu Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c3c6d6; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#fb7800",
+                        "on-tertiary-fixed-variant": "#35466c",
+                        "secondary": "#994700",
+                        "on-tertiary-container": "#c1d2ff",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#ffb68b",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "outline": "#737685",
+                        "primary-container": "#0052cc",
+                        "inverse-on-surface": "#f0f1f3",
+                        "background": "#f8f9fb",
+                        "surface-bright": "#f8f9fb",
+                        "on-primary-fixed": "#001848",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-container-low": "#f3f4f6",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c3c6d6",
+                        "on-primary-container": "#c4d2ff",
+                        "tertiary-fixed": "#d8e2ff",
+                        "tertiary-container": "#495a81",
+                        "surface-dim": "#d9dadc",
+                        "on-surface-variant": "#434654",
+                        "surface-variant": "#e1e2e4",
+                        "on-secondary-fixed-variant": "#753400",
+                        "surface-container-highest": "#e1e2e4",
+                        "inverse-surface": "#2e3132",
+                        "surface-container": "#edeef0",
+                        "tertiary": "#314368",
+                        "primary": "#003d9b",
+                        "on-background": "#191c1e",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#0c56d0",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#b4c6f3",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed": "#321200",
+                        "on-secondary-container": "#592600",
+                        "on-tertiary-fixed": "#051a3e",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "surface-container-high": "#e7e8ea",
+                        "primary-fixed": "#dae2ff",
+                        "on-error": "#ffffff",
+                        "surface": "#f8f9fb",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "xl": "40px",
+                        "base": "8px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Fixed Side Navigation (Simplified) -->
+<aside class="fixed left-0 top-0 h-full w-64 border-r border-outline-variant bg-surface-container-low flex flex-col py-md px-sm overflow-y-auto z-50">
+<div class="mb-xl px-4">
+<h1 class="font-headline-sm text-headline-sm font-bold text-secondary">BusKu Panel</h1>
+<p class="font-body-sm text-on-surface-variant opacity-70">Kontrol Operasional</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="bg-primary-container text-on-primary-container font-bold rounded-lg flex items-center gap-3 px-4 py-3 active:translate-x-1 transition-transform" href="./code.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Beranda</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-md px-4 space-y-2">
+<a class="text-on-surface-variant flex items-center gap-3 py-2 hover:text-error transition-colors" href="/stitch_busku_ticket_booking_system/backend/auth/logout.php">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 w-full bg-surface/80 backdrop-blur-md border-b border-outline-variant px-lg h-16 flex justify-between items-center max-w-container-max mx-auto shadow-sm">
+<div class="flex items-center gap-gutter">
+<span class="font-headline-md text-headline-md font-bold text-primary">BusKu Admin</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors" data-icon="notifications">notifications</button>
+<div class="flex items-center gap-sm">
+<div class="text-right hidden sm:block">
+<p id="adminName" class="font-body-sm font-bold text-on-surface">Admin</p>
+<p id="adminEmail" class="text-[11px] text-on-surface-variant">admin@gmail.com</p>
+</div>
+<div class="h-10 w-10 rounded-full bg-secondary-fixed overflow-hidden border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="admin_panel_settings">admin_panel_settings</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<section class="p-lg max-w-container-max mx-auto space-y-gutter">
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-secondary bg-secondary-fixed p-2 rounded-lg" data-icon="payments">payments</span>
+</div>
+<h3 class="font-body-sm text-on-surface-variant uppercase tracking-wider mb-xs">Total Pendapatan</h3>
+<p id="statTotalSales" class="font-headline-md text-headline-md text-on-surface">Rp 0</p>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-lg" data-icon="group">group</span>
+</div>
+<h3 class="font-body-sm text-on-surface-variant uppercase tracking-wider mb-xs">Total Pengguna</h3>
+<p id="statTotalUsers" class="font-headline-md text-headline-md text-on-surface">0 Users</p>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-tertiary bg-tertiary-fixed p-2 rounded-lg" data-icon="confirmation_number">confirmation_number</span>
+</div>
+<h3 class="font-body-sm text-on-surface-variant uppercase tracking-wider mb-xs">Total Tiket Terjual</h3>
+<p id="statTotalTickets" class="font-headline-md text-headline-md text-on-surface">0 Tiket</p>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-error bg-error-container p-2 rounded-lg" data-icon="pending_actions">pending_actions</span>
+</div>
+<h3 class="font-body-sm text-on-surface-variant uppercase tracking-wider mb-xs">Pesanan Pending</h3>
+<p id="statPendingBookings" class="font-headline-md text-headline-md text-on-surface">0 Pending</p>
+</div>
+</div>
+<!-- Main Dashboard Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Sales Performance Chart -->
+<div class="col-span-12 bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-lg">
+<h2 class="font-headline-sm text-headline-sm">Performa Penjualan</h2>
+<select class="bg-surface-container-low border-none rounded-lg text-body-sm font-label-md focus:ring-primary">
+<option>7 Hari Terakhir</option>
+<option>30 Hari Terakhir</option>
+</select>
+</div>
+<!-- Mock Graph Visualization -->
+<div class="h-64 flex items-end justify-between gap-2 px-sm">
+<div class="w-full bg-primary/10 rounded-t-lg relative group transition-all hover:bg-primary/30 h-[40%]">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-xs px-2 py-1 rounded">Sen</div>
+</div>
+<div class="w-full bg-primary/10 rounded-t-lg relative group transition-all hover:bg-primary/30 h-[65%]"></div>
+<div class="w-full bg-primary/10 rounded-t-lg relative group transition-all hover:bg-primary/30 h-[55%]"></div>
+<div class="w-full bg-primary/10 rounded-t-lg relative group transition-all hover:bg-primary/30 h-[85%]"></div>
+<div class="w-full bg-primary/10 rounded-t-lg relative group transition-all hover:bg-primary/30 h-[70%]"></div>
+<div class="w-full bg-primary/10 rounded-t-lg relative group transition-all hover:bg-primary/30 h-[95%]"></div>
+<div class="w-full bg-primary rounded-t-lg relative group transition-all h-[80%]">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-xs px-2 py-1 rounded">Hari ini</div>
+</div>
+</div>
+<div class="flex justify-between mt-sm px-sm text-on-surface-variant font-label-md opacity-60">
+<span>SEN</span><span>SEL</span><span>RAB</span><span>KAM</span><span>JUM</span><span>SAB</span><span>MIN</span>
+</div>
+</div>
+<!-- Recent Activity Table Section -->
+<div class="col-span-12 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center">
+<h2 class="font-headline-sm text-headline-sm">Aktivitas Terbaru</h2>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low font-label-md text-on-surface-variant border-b border-outline-variant">
+<tr>
+<th class="px-lg py-md">Pembeli</th>
+<th class="px-lg py-md">Email</th>
+<th class="px-lg py-md">Rute</th>
+<th class="px-lg py-md">Jumlah Tiket</th>
+<th class="px-lg py-md">Status</th>
+<th class="px-lg py-md">Total Harga</th>
+</tr>
+</thead>
+<tbody id="recentBookingsBody" class="font-body-sm divide-y divide-outline-variant">
+<tr>
+<td colspan="6" class="px-lg py-md text-center text-on-surface-variant">Memuat data...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="mt-xl border-t border-outline-variant bg-surface-container-highest">
+<div class="w-full py-xl px-gutter flex flex-col md:flex-row justify-between items-center gap-md max-w-container-max mx-auto">
+<div class="flex flex-col gap-xs">
+<span class="font-headline-sm text-headline-sm font-black text-primary">BusKu</span>
+<p class="font-body-sm text-on-surface-variant">© 2024 BusKu Indonesia. Admin Dashboard.</p>
+</div>
+</div>
+</footer>
+</main>
+<script>
+  async function loadAdminStats() {
+    try {
+      const response = await fetch('/stitch_busku_ticket_booking_system/backend/api/admin_stats.php');
+      const result = await response.json();
+      
+      if (result.success) {
+        const data = result.data;
+        document.getElementById('statTotalSales').textContent = `Rp ${data.total_sales.toLocaleString('id-ID')}`;
+        document.getElementById('statTotalUsers').textContent = `${data.total_users} Users`;
+        document.getElementById('statTotalTickets').textContent = `${data.total_tickets} Tiket`;
+        document.getElementById('statPendingBookings').textContent = `${data.pending_bookings} Pending`;
+        
+        if (data.admin) {
+          document.getElementById('adminName').textContent = data.admin.name || 'Admin';
+          document.getElementById('adminEmail').textContent = data.admin.email || '';
+        }
+
+        // Render recent bookings table
+        const tbody = document.getElementById('recentBookingsBody');
+        if (data.recent_bookings && data.recent_bookings.length > 0) {
+          tbody.innerHTML = data.recent_bookings.map(b => {
+            const seats = JSON.parse(b.seat_numbers || '[]');
+            const ticketCount = seats.length;
+            const route = (b.origin_city && b.destination_city) ? `${b.origin_city} → ${b.destination_city}` : '-';
+            
+            let statusBadge = '';
+            if (b.payment_status === 'paid' || b.status === 'confirmed') {
+              statusBadge = '<span class="px-2 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase">Lunas</span>';
+            } else if (b.status === 'cancelled') {
+              statusBadge = '<span class="px-2 py-1 rounded-full bg-red-100 text-red-700 text-[10px] font-bold uppercase">Batal</span>';
+            } else {
+              statusBadge = '<span class="px-2 py-1 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold uppercase">Pending</span>';
+            }
+
+            return `<tr class="hover:bg-surface-container-low/50 transition-colors">
+              <td class="px-lg py-md font-semibold">${b.passenger_name || '-'}</td>
+              <td class="px-lg py-md text-on-surface-variant">${b.passenger_email || '-'}</td>
+              <td class="px-lg py-md text-on-surface-variant">${route}</td>
+              <td class="px-lg py-md text-center">${ticketCount}</td>
+              <td class="px-lg py-md">${statusBadge}</td>
+              <td class="px-lg py-md font-bold">Rp ${parseFloat(b.final_price || 0).toLocaleString('id-ID')}</td>
+            </tr>`;
+          }).join('');
+        } else {
+          tbody.innerHTML = '<tr><td colspan="6" class="px-lg py-md text-center text-on-surface-variant">Belum ada data pemesanan</td></tr>';
+        }
+      }
+    } catch (e) {
+      console.error('Failed to load admin stats:', e);
+    }
+  }
+  
+  document.addEventListener('DOMContentLoaded', loadAdminStats);
+</script>
+</body></html>

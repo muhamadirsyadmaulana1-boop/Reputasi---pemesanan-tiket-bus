@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<title>Beranda | BusKu - Pesan Tiket Bus Online</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e1e2e4",
+                    "on-primary-container": "#c4d2ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#321200",
+                    "on-background": "#191c1e",
+                    "surface-container-highest": "#e1e2e4",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#ffdbc8",
+                    "inverse-surface": "#2e3132",
+                    "surface-bright": "#f8f9fb",
+                    "on-error-container": "#93000a",
+                    "background": "#f8f9fb",
+                    "tertiary-fixed": "#d8e2ff",
+                    "on-surface-variant": "#434654",
+                    "on-primary-fixed": "#001848",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#d9dadc",
+                    "surface-container-high": "#e7e8ea",
+                    "secondary": "#994700",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#592600",
+                    "tertiary-fixed-dim": "#b4c6f3",
+                    "surface-container-low": "#f3f4f6",
+                    "surface": "#f8f9fb",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#35466c",
+                    "inverse-primary": "#b2c5ff",
+                    "on-surface": "#191c1e",
+                    "tertiary": "#314368",
+                    "outline-variant": "#c3c6d6",
+                    "outline": "#737685",
+                    "surface-tint": "#0c56d0",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "on-tertiary-fixed": "#051a3e",
+                    "surface-container": "#edeef0",
+                    "primary-fixed": "#dae2ff",
+                    "primary-container": "#0052cc",
+                    "secondary-container": "#fb7800",
+                    "on-secondary-fixed-variant": "#753400",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "secondary-fixed-dim": "#ffb68b",
+                    "primary": "#003d9b",
+                    "on-tertiary-container": "#c1d2ff",
+                    "inverse-on-surface": "#f0f1f3",
+                    "tertiary-container": "#495a81",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1200px",
+                    "lg": "24px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .promo-claimed {
+            animation: promoPop 0.8s ease forwards;
+            box-shadow: 0 0 0 2px rgba(0, 77, 255, 0.18), 0 18px 55px rgba(0, 77, 255, 0.12);
+        }
+        @keyframes promoPop {
+            0% { transform: scale(1); opacity: 1; }
+            30% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-lowest dark:bg-surface-dim border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none flex flex-col py-lg px-md gap-md z-50">
+<div class="mb-xl">
+<h1 class="font-display-lg text-display-lg font-black text-primary dark:text-inverse-primary">BusKu</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Solusi Perjalanan Anda</p>
+</div>
+<nav class="flex flex-col gap-base">
+<!-- Active Tab: Beranda -->
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-primary dark:text-inverse-primary font-bold border-r-4 border-secondary bg-surface-container-low transition-all duration-200 cursor-pointer active:scale-95" href="./code.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Beranda</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="../cari_tiket_busku/code.html">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md text-label-md">Cari Tiket</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="../favorit_pengaturan_busku/code.html">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-label-md text-label-md">Favorit</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="../pesanan_saya_busku/code.html">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-md text-label-md">Pesanan Saya</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="/stitch_busku_ticket_booking_system/profil_akun_busku/code.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Pengaturan</span>
+</a>
+</nav>
+<div class="mt-auto">
+<a href="/stitch_busku_ticket_booking_system/profil_akun_busku/code.html" class="w-full inline-flex justify-center bg-primary-container text-on-primary-container py-md rounded-xl font-bold hover:opacity-90 active:scale-95 transition-all">
+                Akun
+            </a>
+</div>
+</aside>
+<!-- TopAppBar Anchor -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface-container-lowest dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex items-center justify-between px-gutter w-full z-40">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">Dashboard</span>
+</div>
+<div class="flex items-center gap-lg">
+<button id="darkModeToggleBeranda" class="material-symbols-outlined text-on-surface-variant hover:text-primary p-2 transition-colors" data-icon="dark_mode" title="Toggle Dark Mode">dark_mode</button>
+<div class="flex items-center gap-sm">
+<button type="button" onclick="openAuthModal('login')" class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md">Masuk</button>
+<button type="button" onclick="openAuthModal('register')" class="bg-primary text-on-primary px-md py-2 rounded-full font-label-md text-label-md hover:opacity-80 transition-opacity">Daftar</button>
+</div>
+</div>
+</header>
+<div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 px-4 py-8">
+  <div class="w-full max-w-3xl bg-surface-container-lowest rounded-3xl shadow-2xl overflow-hidden">
+    <div class="flex border-b border-outline-variant bg-surface p-md">
+      <button id="authLoginTab" type="button" class="flex-1 py-sm text-center font-semibold text-on-surface" onclick="switchAuthTab('login')">Masuk</button>
+      <button id="authRegisterTab" type="button" class="flex-1 py-sm text-center font-semibold text-on-surface" onclick="switchAuthTab('register')">Daftar</button>
+      <button type="button" onclick="closeAuthModal()" class="text-on-surface-variant px-md">✕</button>
+    </div>
+    <div class="p-lg">
+      <div id="authFeedback" class="mb-md text-sm text-error hidden"></div>
+      <div id="authSuccess" class="mb-md text-sm text-secondary hidden"></div>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-sm font-medium text-on-surface mb-2">Email</label>
+          <input id="loginEmail" name="email" type="email" required class="w-full rounded-xl border border-outline-variant px-4 py-3 focus:ring-2 focus:ring-primary/30" placeholder="Masukkan email Anda" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-sm font-medium text-on-surface mb-2">Password</label>
+          <input id="loginPassword" name="password" type="password" required class="w-full rounded-xl border border-outline-variant px-4 py-3 focus:ring-2 focus:ring-primary/30" placeholder="Masukkan password Anda" />
+        </div>
+        <button type="button" onclick="submitAuthForm('login')" class="w-full bg-primary text-on-primary rounded-xl py-3 font-semibold hover:opacity-90 transition">Masuk</button>
+      </form>
+      <form id="registerForm" class="hidden space-y-4">
+        <div>
+          <label for="registerName" class="block text-sm font-medium text-on-surface mb-2">Nama Lengkap</label>
+          <input id="registerName" name="full_name" type="text" required class="w-full rounded-xl border border-outline-variant px-4 py-3 focus:ring-2 focus:ring-primary/30" placeholder="Masukkan nama lengkap" />
+        </div>
+        <div>
+          <label for="registerEmail" class="block text-sm font-medium text-on-surface mb-2">Email</label>
+          <input id="registerEmail" name="email" type="email" required class="w-full rounded-xl border border-outline-variant px-4 py-3 focus:ring-2 focus:ring-primary/30" placeholder="Masukkan email" />
+        </div>
+        <div>
+          <label for="registerPhone" class="block text-sm font-medium text-on-surface mb-2">Nomor Telepon</label>
+          <input id="registerPhone" name="phone" type="tel" class="w-full rounded-xl border border-outline-variant px-4 py-3 focus:ring-2 focus:ring-primary/30" placeholder="Contoh: 0812345678" />
+        </div>
+        <div>
+          <label for="registerPassword" class="block text-sm font-medium text-on-surface mb-2">Password</label>
+          <input id="registerPassword" name="password" type="password" required class="w-full rounded-xl border border-outline-variant px-4 py-3 focus:ring-2 focus:ring-primary/30" placeholder="Minimal 8 karakter" />
+        </div>
+        <div>
+          <label for="registerConfirmPassword" class="block text-sm font-medium text-on-surface mb-2">Konfirmasi Password</label>
+          <input id="registerConfirmPassword" name="password_confirm" type="password" required class="w-full rounded-xl border border-outline-variant px-4 py-3 focus:ring-2 focus:ring-primary/30" placeholder="Ulangi password" />
+        </div>
+        <button type="button" onclick="submitAuthForm('register')" class="w-full bg-primary text-on-primary rounded-xl py-3 font-semibold hover:opacity-90 transition">Daftar</button>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 flex flex-col min-h-screen">
+<!-- Hero & Search Section -->
+<section class="relative w-full h-[480px] flex flex-col justify-center items-center px-gutter overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Bus Travel Hero" class="w-full h-full object-cover" data-alt="A luxurious modern intercity bus driving along a scenic Indonesian coastal highway during a vibrant golden hour sunset. The sky is filled with warm oranges, deep blues, and soft purples, reflecting off the polished body of the bus. The surrounding landscape features lush tropical greenery and a glimpse of the ocean, creating a mood of reliable, comfortable, and peaceful travel. The overall aesthetic is high-key, clean, and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOZTtVMpCClV7zYmWvceT2khI0WZfmHmSTgGuFgGVMvAdbD-5zIxCosmDa7I2OrTxMvCM6UcTHmaXC8c10KQiWmwOokwfnhsTYr25McfztAgy9-uNP6kMxk10TTTdLCqW7eEoVycUpokCnUaI5y5OvuMBFsSaVSOao_2VKinmK6L5_IOz4Tmw1stWo9v8qcgzkBfaVeN3C5fO6QBycs7or8oktUvU2zZuae-6i5wlA7xWHUGRRWdwEL8yCEXbJxSdNMSJF4bCCdoG7"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full max-w-container-max flex flex-col gap-xl">
+<div class="max-w-2xl text-white">
+<h2 class="font-display-lg text-display-lg font-black mb-md">Perjalanan Aman,<br/>Sampai Tujuan.</h2>
+<p class="font-body-lg text-body-lg opacity-90">Pesan tiket bus antar kota dengan mudah, cepat, dan terpercaya di seluruh Indonesia.</p>
+</div>
+
+</div>
+</section>
+<!-- Promotions Section -->
+<section class="py-xl px-gutter max-w-container-max mx-auto w-full">
+<div class="rounded-3xl border border-outline-variant bg-surface-container-lowest p-lg">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-lg">
+    <div>
+      <span class="inline-flex items-center rounded-full bg-primary-fixed px-3 py-1 text-[13px] font-semibold text-on-primary-fixed-variant">Promo Spesial</span>
+      <h3 class="font-headline-md text-headline-md text-on-surface mt-md">Promo Khusus Anda</h3>
+      <p class="text-on-surface-variant font-body-md mt-sm">Pilih dan klaim promo yang tersedia untuk potongan harga atau cashback terbaik.</p>
+    </div>
+    <span class="text-label-sm text-on-surface-variant">Promo berlaku sampai stok habis</span>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-lg mb-lg">
+    <div class="rounded-3xl border border-outline-variant bg-surface p-lg flex flex-col justify-between">
+      <div>
+        <span class="inline-flex items-center rounded-full bg-primary-fixed px-3 py-1 text-[13px] font-semibold text-on-primary-fixed-variant">SPESIAL2026</span>
+        <h4 class="font-headline-sm text-headline-sm mt-md">Diskon Rp 30.000</h4>
+        <p class="text-on-surface-variant font-body-sm mt-sm">Gunakan kode promo ini untuk potongan harga langsung saat booking tiket.</p>
+      </div>
+      <button type="button" onclick="claimAndUsePromo('SPESIAL2026')" class="mt-lg inline-flex items-center justify-center rounded-xl bg-primary px-lg py-md text-on-primary font-semibold hover:bg-primary/90 transition">Klaim & Gunakan SPESIAL2026</button>
+    </div>
+    <div class="rounded-3xl border border-outline-variant bg-surface p-lg flex flex-col justify-between">
+      <div>
+        <span class="inline-flex items-center rounded-full bg-secondary-fixed px-3 py-1 text-[13px] font-semibold text-on-secondary-fixed-variant">NEWUSER25</span>
+        <h4 class="font-headline-sm text-headline-sm mt-md">Potongan Rp 25.000</h4>
+        <p class="text-on-surface-variant font-body-sm mt-sm">Cocok untuk pengguna baru yang ingin mencoba layanan BusKu.</p>
+      </div>
+      <button type="button" onclick="claimAndUsePromo('NEWUSER25')" class="mt-lg inline-flex items-center justify-center rounded-xl bg-secondary px-lg py-md text-on-secondary font-semibold hover:bg-secondary/90 transition">Klaim & Gunakan NEWUSER25</button>
+    </div>
+    <div class="rounded-3xl border border-outline-variant bg-surface p-lg flex flex-col justify-between">
+      <div>
+        <span class="inline-flex items-center rounded-full bg-tertiary-container px-3 py-1 text-[13px] font-semibold text-on-tertiary-container">CASHBACK20</span>
+        <h4 class="font-headline-sm text-headline-sm mt-md">Cashback 20%</h4>
+        <p class="text-on-surface-variant font-body-sm mt-sm">Dapatkan cashback sampai Rp 44.000 saat booking perjalanan pertama Anda.</p>
+      </div>
+      <button type="button" onclick="claimAndUsePromo('CASHBACK20')" class="mt-lg inline-flex items-center justify-center rounded-xl bg-tertiary px-lg py-md text-on-tertiary font-semibold hover:bg-tertiary/90 transition">Klaim & Gunakan CASHBACK20</button>
+    </div>
+  </div>
+  <div id="promoCardsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-lg"></div>
+  <div id="promoFeedback" class="hidden rounded-3xl border border-primary/20 bg-primary/10 text-primary px-lg py-md font-medium mt-lg transition-all duration-300"></div>
+</div>
+</section>
+<!-- Promotions Section -->
+<!-- Popular Destinations Cards (Box Layout) -->
+<section class="py-xl px-gutter max-w-container-max mx-auto w-full mb-xl">
+<div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between mb-lg">
+  <div>
+    <h3 class="font-headline-lg text-headline-lg text-primary">Destinasi Populer</h3>
+    <p class="text-on-surface-variant font-body-md">Rute favorit yang sering dipilih para pelancong.</p>
+  </div>
+  <a href="/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html" class="text-primary font-label-md text-label-md flex items-center gap-xs hover:underline">
+    Jelajahi semua Destinasi <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+  </a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+  <!-- Destination Card 1: Jakarta -->
+  <div class="group bg-surface-container-lowest dark:bg-surface-dim rounded-3xl overflow-hidden border border-outline-variant dark:border-outline shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+    <div class="relative h-32 overflow-hidden">
+      <img alt="Jakarta" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy12F8vL9-2qN6uF--YMJy4FekwS3T-CcY3XvhzRywpIEr7XlvL_OhN3-z_kN2YmkWCJsqpoqgLi7zKf0k1qwp1Y9Hi7FfGeVpFB2TABvk4PqRCrcS-d36JTtJA5_QUTtybgXlmPRk58iq0EghaENolN3crpSrODTNJz8seDU0B3gPSoWvJAKSXaN2InakWmaxgKlz8ooNFSS4ebH1DCf9fTwiBAT1pkeAPfGqzOoKEu-E5rZm7ZoEVJ0B_4dQzTHvCVC6Fbhlg8Al"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+      <span class="absolute top-xs right-xs inline-flex items-center px-xs py-xs rounded-full bg-white text-on-surface text-label-sm font-bold">⭐ 4.8</span>
+    </div>
+    <div class="p-sm flex h-full flex-col justify-between">
+      <div>
+        <h4 class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface font-bold line-clamp-1">Jakarta</h4>
+        <p class="text-on-surface-variant font-body-sm text-[11px] line-clamp-1">Ibu Kota</p>
+      </div>
+      <div class="flex items-center justify-between mt-xs">
+        <p class="font-bold text-secondary text-label-sm">Rp 150rb</p>
+        <a href="/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html" class="bg-secondary-container text-on-secondary-container px-xs py-xs rounded text-[10px] font-bold hover:bg-secondary transition-all">Pesan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destination Card 2: Bandung -->
+  <div class="group bg-surface-container-lowest dark:bg-surface-dim rounded-3xl overflow-hidden border border-outline-variant dark:border-outline shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+    <div class="relative h-32 overflow-hidden">
+      <img alt="Bandung" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-oNT2t4EmRTKyi6V9sSY267h-39xxIeZm4yZR2iivJ-GydhcmHdvBVPFOhxGSXWao3bHe5rfYagYbAq8SBZ_n_9P8sT8Yg_RsoyzNFsKFZZ5dNxw1MtIbr5H52jBXqSTtqxnoV20QrOfchHxGu3-tTgQX_FY5rZdjK7KNQgPeYcyfgF2t3HvL1j-diTL38t-d31HPTrOXZ92wTzjk928k0_cvIR4WwobenbNwv6oSCH0ERAI0Dzw8u5eyGnQG5jHjdLjEmdfZgw0c"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+      <span class="absolute top-xs right-xs inline-flex items-center px-xs py-xs rounded-full bg-white text-on-surface text-label-sm font-bold">⭐ 4.7</span>
+    </div>
+    <div class="p-sm flex h-full flex-col justify-between">
+      <div>
+        <h4 class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface font-bold line-clamp-1">Bandung</h4>
+        <p class="text-on-surface-variant font-body-sm text-[11px] line-clamp-1">Jawa Barat</p>
+      </div>
+      <div class="flex items-center justify-between mt-xs">
+        <p class="font-bold text-secondary text-label-sm">Rp 90rb</p>
+        <a href="/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html" class="bg-secondary-container text-on-secondary-container px-xs py-xs rounded text-[10px] font-bold hover:bg-secondary transition-all">Pesan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destination Card 3: Yogyakarta -->
+  <div class="group bg-surface-container-lowest dark:bg-surface-dim rounded-3xl overflow-hidden border border-outline-variant dark:border-outline shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+    <div class="relative h-32 overflow-hidden">
+      <img alt="Yogyakarta" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC6cTZrdzYdowVxiOSBVqK-K2KkMH2F__f1LVSVmSM6-849lkN18ZGsWO8l8YdedHUwe6zlRT2ZvSrc6LDKjcPkwH_mUI7DtkhEDFbWZvNYpAf1qbIi8i9jAtmZM-SwjVeTskjj0NM6fgoYNBGeYTNbmkT7Atrc-LEWYKQJDpmC3cj5y8K1ihnE12_QmXg-7rxJb08-2tSbobX9J7fgnLa2w9bjwCLxFZXIZiOt3KUALM8PzwUy_OkzNur6nI8SB1bqidCSZzlnRu6"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+      <span class="absolute top-xs right-xs inline-flex items-center px-xs py-xs rounded-full bg-white text-on-surface text-label-sm font-bold">⭐ 4.9</span>
+    </div>
+    <div class="p-sm flex h-full flex-col justify-between">
+      <div>
+        <h4 class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface font-bold line-clamp-1">Yogyakarta</h4>
+        <p class="text-on-surface-variant font-body-sm text-[11px] line-clamp-1">Jawa Tengah</p>
+      </div>
+      <div class="flex items-center justify-between mt-xs">
+        <p class="font-bold text-secondary text-label-sm">Rp 180rb</p>
+        <a href="/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html" class="bg-secondary-container text-on-secondary-container px-xs py-xs rounded text-[10px] font-bold hover:bg-secondary transition-all">Pesan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destination Card 4: Surabaya -->
+  <div class="group bg-surface-container-lowest dark:bg-surface-dim rounded-3xl overflow-hidden border border-outline-variant dark:border-outline shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+    <div class="relative h-32 overflow-hidden">
+      <img alt="Surabaya" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwPcQ2c7d4CD7Og-fEZUEA95e_RYhpx26gKa03lTsbYZGU11UySdk0nW4NnWl4TUD13LnKownD03QwDTlUCWE9ynzT11V5qt1lq1tbVPey502cS4T2YvO7YYtrMMBt9fX4yxUprD_QqvHoMHrrg0cF8tsT1GAI1Qdg9TReSKpxp0C-yNFLOEEAFyxrg55LcmSou4EE6CzxXVmMgP63PV7mJjhhdbCPKrV50iEkgYSHqpm1xxHFRR-8ai6KJFRpr0gOLeMbNSf3gumq"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+      <span class="absolute top-xs right-xs inline-flex items-center px-xs py-xs rounded-full bg-white text-on-surface text-label-sm font-bold">⭐ 4.6</span>
+    </div>
+    <div class="p-sm flex h-full flex-col justify-between">
+      <div>
+        <h4 class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface font-bold line-clamp-1">Surabaya</h4>
+        <p class="text-on-surface-variant font-body-sm text-[11px] line-clamp-1">Jawa Timur</p>
+      </div>
+      <div class="flex items-center justify-between mt-xs">
+        <p class="font-bold text-secondary text-label-sm">Rp 220rb</p>
+        <a href="/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html" class="bg-secondary-container text-on-secondary-container px-xs py-xs rounded text-[10px] font-bold hover:bg-secondary transition-all">Pesan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destination Card 5: Bali -->
+  <div class="group bg-surface-container-lowest dark:bg-surface-dim rounded-3xl overflow-hidden border border-outline-variant dark:border-outline shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+    <div class="relative h-32 overflow-hidden">
+      <img alt="Bali" class="w-full h-full object-cover" src="https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=540&w=720"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+      <span class="absolute top-xs right-xs inline-flex items-center px-xs py-xs rounded-full bg-white text-on-surface text-label-sm font-bold">⭐ 4.9</span>
+    </div>
+    <div class="p-sm flex h-full flex-col justify-between">
+      <div>
+        <h4 class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface font-bold line-clamp-1">Bali</h4>
+        <p class="text-on-surface-variant font-body-sm text-[11px] line-clamp-1">Pulau Dewata</p>
+      </div>
+      <div class="flex items-center justify-between mt-xs">
+        <p class="font-bold text-secondary text-label-sm">Rp 250rb</p>
+        <a href="/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html" class="bg-secondary-container text-on-secondary-container px-xs py-xs rounded text-[10px] font-bold hover:bg-secondary transition-all">Pesan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destination Card 6: Semarang -->
+  <div class="group bg-surface-container-lowest dark:bg-surface-dim rounded-3xl overflow-hidden border border-outline-variant dark:border-outline shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+    <div class="relative h-32 overflow-hidden">
+      <img alt="Semarang" class="w-full h-full object-cover" src="https://images.pexels.com/photos/2041377/pexels-photo-2041377.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=540&w=720"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+      <span class="absolute top-xs right-xs inline-flex items-center px-xs py-xs rounded-full bg-white text-on-surface text-label-sm font-bold">⭐ 4.5</span>
+    </div>
+    <div class="p-sm flex h-full flex-col justify-between">
+      <div>
+        <h4 class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface font-bold line-clamp-1">Semarang</h4>
+        <p class="text-on-surface-variant font-body-sm text-[11px] line-clamp-1">Jawa Tengah</p>
+      </div>
+      <div class="flex items-center justify-between mt-xs">
+        <p class="font-bold text-secondary text-label-sm">Rp 130rb</p>
+        <a href="/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html" class="bg-secondary-container text-on-secondary-container px-xs py-xs rounded text-[10px] font-bold hover:bg-secondary transition-all">Pesan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destination Card 7: Malang -->
+  <div class="group bg-surface-container-lowest dark:bg-surface-dim rounded-3xl overflow-hidden border border-outline-variant dark:border-outline shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+    <div class="relative h-32 overflow-hidden">
+      <img alt="Malang" class="w-full h-full object-cover" src="https://images.pexels.com/photos/238622/pexels-photo-238622.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=540&w=720"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+      <span class="absolute top-xs right-xs inline-flex items-center px-xs py-xs rounded-full bg-white text-on-surface text-label-sm font-bold">⭐ 4.8</span>
+    </div>
+    <div class="p-sm flex h-full flex-col justify-between">
+      <div>
+        <h4 class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface font-bold line-clamp-1">Malang</h4>
+        <p class="text-on-surface-variant font-body-sm text-[11px] line-clamp-1">Jawa Timur</p>
+      </div>
+      <div class="flex items-center justify-between mt-xs">
+        <p class="font-bold text-secondary text-label-sm">Rp 200rb</p>
+        <a href="/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html" class="bg-secondary-container text-on-secondary-container px-xs py-xs rounded text-[10px] font-bold hover:bg-secondary transition-all">Pesan</a>
+      </div>
+    </div>
+  </div>
+  <!-- Destination Card 8: Solo -->
+  <div class="group bg-surface-container-lowest dark:bg-surface-dim rounded-3xl overflow-hidden border border-outline-variant dark:border-outline shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+    <div class="relative h-32 overflow-hidden">
+      <img alt="Solo" class="w-full h-full object-cover" src="https://images.pexels.com/photos/1034662/pexels-photo-1034662.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=540&w=720"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+      <span class="absolute top-xs right-xs inline-flex items-center px-xs py-xs rounded-full bg-white text-on-surface text-label-sm font-bold">⭐ 4.6</span>
+    </div>
+    <div class="p-sm flex h-full flex-col justify-between">
+      <div>
+        <h4 class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface font-bold line-clamp-1">Solo</h4>
+        <p class="text-on-surface-variant font-body-sm text-[11px] line-clamp-1">Jawa Tengah</p>
+      </div>
+      <div class="flex items-center justify-between mt-xs">
+        <p class="font-bold text-secondary text-label-sm">Rp 160rb</p>
+        <a href="/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html" class="bg-secondary-container text-on-secondary-container px-xs py-xs rounded text-[10px] font-bold hover:bg-secondary transition-all">Pesan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destination Card 9: Cirebon -->
+  <div class="group bg-surface-container-lowest dark:bg-surface-dim rounded-3xl overflow-hidden border border-outline-variant dark:border-outline shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+    <div class="relative h-32 overflow-hidden">
+      <img alt="Cirebon" class="w-full h-full object-cover" src="https://images.pexels.com/photos/210186/pexels-photo-210186.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=540&w=720"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+      <span class="absolute top-xs right-xs inline-flex items-center px-xs py-xs rounded-full bg-white text-on-surface text-label-sm font-bold">⭐ 4.5</span>
+    </div>
+    <div class="p-sm flex h-full flex-col justify-between">
+      <div>
+        <h4 class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface font-bold line-clamp-1">Cirebon</h4>
+        <p class="text-on-surface-variant font-body-sm text-[11px] line-clamp-1">Jawa Barat</p>
+      </div>
+      <div class="flex items-center justify-between mt-xs">
+        <p class="font-bold text-secondary text-label-sm">Rp 110rb</p>
+        <a href="/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html" class="bg-secondary-container text-on-secondary-container px-xs py-xs rounded text-[10px] font-bold hover:bg-secondary transition-all">Pesan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destination Card 10: Purwokerto -->
+  <div class="group bg-surface-container-lowest dark:bg-surface-dim rounded-3xl overflow-hidden border border-outline-variant dark:border-outline shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+    <div class="relative h-32 overflow-hidden">
+      <img alt="Purwokerto" class="w-full h-full object-cover" src="https://images.pexels.com/photos/414612/pexels-photo-414612.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=540&w=720"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+      <span class="absolute top-xs right-xs inline-flex items-center px-xs py-xs rounded-full bg-white text-on-surface text-label-sm font-bold">⭐ 4.7</span>
+    </div>
+    <div class="p-sm flex h-full flex-col justify-between">
+      <div>
+        <h4 class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface font-bold line-clamp-1">Purwokerto</h4>
+        <p class="text-on-surface-variant font-body-sm text-[11px] line-clamp-1">Jawa Tengah</p>
+      </div>
+      <div class="flex items-center justify-between mt-xs">
+        <p class="font-bold text-secondary text-label-sm">Rp 140rb</p>
+        <a href="/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html" class="bg-secondary-container text-on-secondary-container px-xs py-xs rounded text-[10px] font-bold hover:bg-secondary transition-all">Pesan</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<!-- Footer Anchor -->
+<footer class="w-full mt-auto bg-surface-container dark:bg-surface-container-highest border-t border-outline-variant dark:border-outline flex flex-col md:flex-row justify-between items-center py-md px-gutter">
+<div class="flex flex-col gap-xs mb-md md:mb-0">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">BusKu</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 BusKu Indonesia. Transportasi Aman dan Nyaman.</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" href="#">Tentang Kami</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" href="#">Pusat Bantuan</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" href="#">Syarat &amp; Ketentuan</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" href="#">Kebijakan Privasi</a>
+</div>
+</footer>
+</main>
+
+<!-- Dark Mode, Promo & Auth Script -->
+<script>
+const ENDPOINT_BASE = '/stitch_busku_ticket_booking_system/backend/api';
+const PROMO_ENDPOINT = `${ENDPOINT_BASE}/get_promos.php`;
+const CLAIM_ENDPOINT = `${ENDPOINT_BASE}/claim_discount.php`;
+const AUTH_LOGIN_ENDPOINT = `${ENDPOINT_BASE}/auth_login.php`;
+const AUTH_REGISTER_ENDPOINT = `${ENDPOINT_BASE}/auth_register.php`;
+const AUTH_CHECK_ENDPOINT = `${ENDPOINT_BASE}/get_user_discounts.php`;
+
+async function fetchJsonSafe(url, options = {}) {
+  // Ensure same-origin credentials are sent so session cookies reach the backend
+  options = Object.assign({ credentials: 'same-origin' }, options || {});
+  const response = await fetch(url, options);
+  const rawText = await response.text();
+  let data;
+  try {
+    data = rawText ? JSON.parse(rawText) : {};
+  } catch (error) {
+    console.error('Invalid JSON response:', rawText);
+    throw new Error('Invalid JSON response');
+  }
+  return { response, data };
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
+}
+
+function renderPromoCard(promo) {
+  const promoCode = promo.promo_code || '';
+  const promoCodeLiteral = JSON.stringify(promoCode);
+  const maxSavings = Number(promo.max_savings) || 220000;
+  const typeClass = promo.discount_type === 'percentage'
+    ? 'bg-primary-container text-white'
+    : promo.discount_type === 'cashback'
+      ? 'bg-secondary-container text-on-secondary-container'
+      : 'bg-tertiary-container text-on-tertiary-container';
+  const subtitle = promo.discount_value ? `${escapeHtml(promo.discount_value.toString())}` : '';
+  const savingsText = promo.max_savings ? `Hemat hingga Rp ${Number(promo.max_savings).toLocaleString('id-ID')}` : '';
+  return `
+    <div data-promo-code="${promoCode}" onclick="calculatePromo(${promoCodeLiteral}, ${maxSavings})" class="${typeClass} rounded-xl p-lg relative overflow-hidden flex flex-col justify-between h-48 group cursor-pointer hover:shadow-lg transition-shadow">
+      <div class="relative z-10">
+        <span class="bg-white/20 px-sm py-xs rounded text-label-sm font-bold uppercase tracking-wider">${escapeHtml(promo.discount_type === 'percentage' ? 'Diskon' : promo.discount_type === 'cashback' ? 'Cashback' : 'Promo')}</span>
+        <h4 class="font-headline-sm text-headline-sm mt-sm">${escapeHtml(promo.name)}</h4>
+      </div>
+      <p class="relative z-10 text-body-sm opacity-90">${escapeHtml(promo.description || `Gunakan kode: ${promoCode}`)}</p>
+      <p class="relative z-10 text-label-sm opacity-75">${subtitle} ${escapeHtml(savingsText)}</p>
+      <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+    </div>`;
+}
+
+async function loadPromos() {
+  const container = document.getElementById('promoCardsContainer');
+  if (!container) return;
+
+  container.innerHTML = '<div class="col-span-full rounded-3xl border border-outline-variant bg-surface-container-lowest p-lg text-center text-on-surface-variant">Memuat starter pack user...</div>';
+
+  try {
+    const { response, data } = await fetchJsonSafe(PROMO_ENDPOINT);
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || 'Gagal memuat promo');
+    }
+    const promos = data.data?.promos || [];
+    if (!promos.length) {
+      container.innerHTML = '<div class="col-span-full rounded-3xl border border-outline-variant bg-surface-container-lowest p-lg text-center text-on-surface-variant">Starter pack belum tersedia saat ini. Silakan cek kembali nanti.</div>';
+      return;
+    }
+    container.innerHTML = promos.map(renderPromoCard).join('');
+  } catch (error) {
+    console.error('Promo load failed:', error);
+    container.innerHTML = '<div class="col-span-full rounded-3xl border border-outline-variant bg-surface-container-lowest p-lg text-center text-on-surface-variant">Gagal memuat starter pack. Silakan muat ulang halaman.</div>';
+  }
+}
+
+async function calculatePromo(promoCode, maxPrice = 220000) {
+  if (!promoCode) {
+    alert('Masukkan kode promo terlebih dahulu.');
+    return;
+  }
+
+  try {
+    const authCheck = await fetch(AUTH_CHECK_ENDPOINT, { credentials: 'same-origin' });
+    if (authCheck.status === 401) {
+      if (confirm(`Anda harus login untuk claim diskon "${promoCode}".\n\nKlik OK untuk login.`)) {
+        openAuthModal('login');
+      }
+      return;
+    }
+
+    const card = document.querySelector(`[data-promo-code="${promoCode}"]`);
+    const { response, data } = await fetchJsonSafe(CLAIM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `promo_code=${encodeURIComponent(promoCode)}`
+    });
+
+    if (!response.ok || !data.success) {
+      alert(`❌ ${data.message || 'Gagal mengklaim promo.'}`);
+      return false;
+    }
+
+    const discount = Number(data.data?.max_savings) || 0;
+    const savings = `Rp ${discount.toLocaleString('id-ID')}`;
+    const finalPrice = `Rp ${(maxPrice - discount).toLocaleString('id-ID')}`;
+
+    const feedback = document.getElementById('promoFeedback');
+    if (feedback) {
+      feedback.innerHTML = `✅ Diskon "${promoCode}" berhasil diklaim dan bisa digunakan di invoice. Kode promo telah disalin ke clipboard.
+        <div class="mt-md flex flex-col sm:flex-row gap-3">
+          <button id="promoBackButton" class="flex-1 rounded-xl border border-primary text-primary px-lg py-md font-semibold hover:bg-primary/10 transition">Kembali</button>
+          <button id="promoUseButton" class="flex-1 rounded-xl bg-primary text-on-primary px-lg py-md font-semibold hover:bg-primary/90 transition">Gunakan</button>
+        </div>
+      `;
+      feedback.classList.remove('hidden');
+
+      document.getElementById('promoBackButton')?.addEventListener('click', () => {
+        feedback.classList.add('hidden');
+      });
+      document.getElementById('promoUseButton')?.addEventListener('click', () => {
+        window.location.href = `/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html?promo=${encodeURIComponent(promoCode)}`;
+      });
+    }
+
+    if (card) {
+      if (!card.querySelector('.promo-used-badge')) {
+        const badge = document.createElement('span');
+        badge.className = 'promo-used-badge absolute top-4 right-4 rounded-full bg-white/90 text-primary px-3 py-1 text-[12px] font-semibold';
+        badge.textContent = 'Dapat Digunakan';
+        card.appendChild(badge);
+      }
+      card.classList.add('promo-claimed');
+      setTimeout(() => card.classList.remove('promo-claimed'), 1200);
+    }
+
+    try { await navigator.clipboard.writeText(promoCode); } catch (e) { console.warn('Clipboard write failed', e); }
+    return true;
+  } catch (error) {
+    console.error('Error claiming promo:', error);
+    alert('❌ Terjadi kesalahan. Silakan coba lagi.');
+    return false;
+  }
+}
+
+async function claimAndUsePromo(promoCode, maxPrice = 220000) {
+  const claimed = await calculatePromo(promoCode, maxPrice);
+  if (claimed) {
+    window.location.href = `/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html?promo=${encodeURIComponent(promoCode)}`;
+  }
+}
+
+function claimHomepagePromo() {
+  const promoCode = document.getElementById('homepageDiscountCode')?.value.trim();
+  calculatePromo(promoCode);
+}
+
+function usePromo(promoCode) {
+  if (!promoCode) return;
+  window.location.href = `/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html?promo=${encodeURIComponent(promoCode)}`;
+}
+
+function showAuthMessage(message, isError = false) {
+  const feedback = document.getElementById('authFeedback');
+  const success = document.getElementById('authSuccess');
+  if (!feedback || !success) return;
+  if (isError) {
+    feedback.textContent = message;
+    feedback.classList.remove('hidden');
+    success.classList.add('hidden');
+  } else {
+    success.textContent = message;
+    success.classList.remove('hidden');
+    feedback.classList.add('hidden');
+  }
+}
+
+function clearAuthMessages() {
+  const feedback = document.getElementById('authFeedback');
+  const success = document.getElementById('authSuccess');
+  if (feedback) {
+    feedback.textContent = '';
+    feedback.classList.add('hidden');
+  }
+  if (success) {
+    success.textContent = '';
+    success.classList.add('hidden');
+  }
+}
+
+function openAuthModal(initialTab = 'login') {
+  const modal = document.getElementById('authModal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  switchAuthTab(initialTab);
+}
+
+function closeAuthModal() {
+  const modal = document.getElementById('authModal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  document.body.style.overflow = '';
+  clearAuthMessages();
+}
+
+function switchAuthTab(tab) {
+  const loginTab = document.getElementById('authLoginTab');
+  const registerTab = document.getElementById('authRegisterTab');
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  if (!loginTab || !registerTab || !loginForm || !registerForm) return;
+
+  const activeClass = 'border-b-2 border-primary text-primary';
+  const inactiveClass = 'text-on-surface';
+
+  const isLogin = tab !== 'register';
+  loginForm.classList.toggle('hidden', !isLogin);
+  registerForm.classList.toggle('hidden', isLogin);
+  loginTab.className = `flex-1 py-sm text-center font-semibold ${isLogin ? activeClass : inactiveClass}`;
+  registerTab.className = `flex-1 py-sm text-center font-semibold ${isLogin ? inactiveClass : activeClass}`;
+  clearAuthMessages();
+}
+
+async function submitAuthForm(mode) {
+  const form = document.getElementById(mode === 'register' ? 'registerForm' : 'loginForm');
+  if (!form) return;
+
+  const formData = new FormData(form);
+  if (mode === 'register' && formData.get('password') !== formData.get('password_confirm')) {
+    showAuthMessage('Password konfirmasi tidak cocok.', true);
+    return;
+  }
+
+  const url = mode === 'register' ? AUTH_REGISTER_ENDPOINT : AUTH_LOGIN_ENDPOINT;
+  const postData = new URLSearchParams();
+  for (const [key, value] of formData.entries()) {
+    postData.append(key, value);
+  }
+
+  try {
+    const { response, data } = await fetchJsonSafe(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: postData.toString()
+    });
+
+    if (!response.ok || !data.success) {
+      showAuthMessage(data.message || 'Terjadi kesalahan autentikasi.', true);
+      return;
+    }
+
+    showAuthMessage(data.message || 'Berhasil!', false);
+    setTimeout(() => {
+      closeAuthModal();
+      window.location.reload();
+    }, 1000);
+  } catch (error) {
+    console.error('Authentication failed:', error);
+    showAuthMessage('Gagal terhubung ke server. Silakan coba lagi.', true);
+  }
+}
+
+function initDarkMode() {
+  const htmlElement = document.documentElement;
+  const darkModeToggle = document.getElementById('darkModeToggleBeranda');
+  const isDarkMode = localStorage.getItem('darkMode') === 'true';
+  if (isDarkMode) {
+    htmlElement.classList.add('dark');
+  } else {
+    htmlElement.classList.remove('dark');
+  }
+
+  function toggleDarkMode() {
+    const isDark = htmlElement.classList.toggle('dark');
+    localStorage.setItem('darkMode', isDark);
+  }
+
+  if (darkModeToggle) {
+    darkModeToggle.addEventListener('click', toggleDarkMode);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initDarkMode();
+  loadPromos();
+});
+</script>
+</body></html>

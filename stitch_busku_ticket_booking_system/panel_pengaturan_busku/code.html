@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <title>Pengaturan | BusKu - Pesan Tiket Bus Online</title>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#e1e2e4",
+            "on-primary-container": "#c4d2ff",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#321200",
+            "on-background": "#191c1e",
+            "surface-container-highest": "#e1e2e4",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed": "#ffdbc8",
+            "inverse-surface": "#2e3132",
+            "surface-bright": "#f8f9fb",
+            "on-error-container": "#93000a",
+            "background": "#f8f9fb",
+            "tertiary-fixed": "#d8e2ff",
+            "on-surface-variant": "#434654",
+            "on-primary-fixed": "#001848",
+            "on-tertiary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#d9dadc",
+            "surface-container-high": "#e7e8ea",
+            "secondary": "#994700",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#592600",
+            "tertiary-fixed-dim": "#b4c6f3",
+            "surface-container-low": "#f3f4f6",
+            "surface": "#f8f9fb",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#35466c",
+            "inverse-primary": "#b2c5ff",
+            "on-surface": "#191c1e",
+            "tertiary": "#314368",
+            "outline-variant": "#c3c6d6",
+            "outline": "#737685",
+            "surface-tint": "#0c56d0",
+            "on-primary-fixed-variant": "#0040a2",
+            "on-tertiary-fixed": "#051a3e",
+            "surface-container": "#edeef0",
+            "primary-fixed": "#dae2ff",
+            "primary-container": "#0052cc",
+            "secondary-container": "#fb7800",
+            "on-secondary-fixed-variant": "#753400",
+            "primary-fixed-dim": "#b2c5ff",
+            "secondary-fixed-dim": "#ffb68b",
+            "primary": "#003d9b",
+            "on-tertiary-container": "#c1d2ff",
+            "inverse-on-surface": "#f0f1f3",
+            "tertiary-container": "#495a81",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "container-max": "1200px",
+            lg: "24px",
+            sm: "12px",
+            md: "16px",
+            base: "8px",
+            gutter: "24px",
+            xs: "4px",
+            "margin-mobile": "16px",
+            xl: "40px"
+          },
+          fontFamily: {
+            "body-md": ["Inter", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "headline-sm": ["Inter", "sans-serif"],
+            "headline-lg": ["Inter", "sans-serif"],
+            "headline-md": ["Inter", "sans-serif"],
+            "display-sm": ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "body-md": ["14px", { lineHeight: "1.5" }],
+            "label-md": ["12px", { lineHeight: "1.4" }],
+            "label-sm": ["11px", { lineHeight: "1.3" }],
+            "headline-sm": ["16px", { lineHeight: "1.4", fontWeight: "700" }],
+            "headline-md": ["20px", { lineHeight: "1.4", fontWeight: "700" }],
+            "headline-lg": ["24px", { lineHeight: "1.4", fontWeight: "700" }],
+            "display-sm": ["28px", { lineHeight: "1.3", fontWeight: "700" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+  <!-- Sidebar Navigation -->
+  <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest dark:bg-surface-dim border-r border-outline-variant dark:border-outline flex flex-col z-50 overflow-y-auto">
+    <div class="p-lg">
+      <div class="flex items-center gap-sm">
+        <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center">
+          <span class="text-on-primary font-bold text-lg">B</span>
+        </div>
+        <span class="font-headline-md text-headline-md text-primary">BusKu</span>
+      </div>
+    </div>
+    <nav class="flex-1 flex flex-col gap-xs px-sm">
+      <a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="../beranda_busku/code.html">
+        <span class="material-symbols-outlined" data-icon="home">home</span>
+        <span class="font-label-md text-label-md">Beranda</span>
+      </a>
+      <a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="../cari_tiket_busku/code.html">
+        <span class="material-symbols-outlined" data-icon="search">search</span>
+        <span class="font-label-md text-label-md">Cari Tiket</span>
+      </a>
+      <a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="../favorit_pengaturan_busku/code.html">
+        <span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+        <span class="font-label-md text-label-md">Favorit</span>
+      </a>
+      <a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="../pesanan_saya_busku/code.html">
+        <span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+        <span class="font-label-md text-label-md">Pesanan Saya</span>
+      </a>
+      <a class="flex items-center gap-md py-sm px-md rounded-lg text-primary dark:text-inverse-primary font-bold border-r-4 border-secondary bg-surface-container-low transition-all duration-200 cursor-pointer active:scale-95" href="./code.html">
+        <span class="material-symbols-outlined" data-icon="settings">settings</span>
+        <span class="font-label-md text-label-md">Pengaturan</span>
+      </a>
+    </nav>
+    <div class="mt-auto p-sm">
+      <a href="/stitch_busku_ticket_booking_system/profil_akun_busku/code.html" class="w-full inline-flex justify-center bg-primary-container text-on-primary-container py-md rounded-xl font-bold hover:opacity-90 active:scale-95 transition-all">
+        Akun
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 min-h-screen bg-background p-gutter">
+    <!-- Top Bar -->
+    <header class="mb-xl flex items-center justify-between">
+      <div>
+        <h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Pengaturan</h1>
+        <p class="text-label-md text-on-surface-variant">Kelola preferensi akun Anda</p>
+      </div>
+      <div class="flex items-center gap-lg">
+        <button id="darkModeToggle" class="material-symbols-outlined text-on-surface-variant hover:text-primary p-2 transition-colors">dark_mode</button>
+      </div>
+    </header>
+
+    <!-- Settings Content -->
+    <div class="max-w-3xl space-y-lg">
+      
+      <!-- Account Preferences Section -->
+      <div class="bg-surface-container-lowest rounded-3xl p-lg border border-outline-variant">
+        <h2 class="font-headline-md text-headline-md text-on-surface mb-md">Preferensi Akun</h2>
+        
+        <div class="space-y-md">
+          <!-- Notification Settings -->
+          <div class="flex items-center justify-between pb-md border-b border-outline-variant">
+            <div>
+              <p class="font-label-md text-on-surface">Notifikasi Email</p>
+              <p class="text-label-sm text-on-surface-variant">Terima pembaruan pesanan & promo</p>
+            </div>
+            <label class="relative inline-flex cursor-pointer">
+              <input type="checkbox" class="sr-only peer" checked>
+              <div class="w-11 h-6 bg-surface-container peer-checked:bg-primary rounded-full peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+            </label>
+          </div>
+
+          <!-- Dark Mode -->
+          <div class="flex items-center justify-between pb-md border-b border-outline-variant">
+            <div>
+              <p class="font-label-md text-on-surface">Mode Gelap</p>
+              <p class="text-label-sm text-on-surface-variant">Kurangi kelelahan mata</p>
+            </div>
+            <label class="relative inline-flex cursor-pointer" onclick="toggleDarkMode(event)">
+              <input type="checkbox" class="sr-only peer">
+              <div class="w-11 h-6 bg-surface-container peer-checked:bg-primary rounded-full peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+            </label>
+          </div>
+
+          <!-- Language -->
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="font-label-md text-on-surface">Bahasa</p>
+              <p class="text-label-sm text-on-surface-variant">Indonesia</p>
+            </div>
+            <span class="text-on-surface-variant">✓</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment & Security Section -->
+      <div class="bg-surface-container-lowest rounded-3xl p-lg border border-outline-variant">
+        <h2 class="font-headline-md text-headline-md text-on-surface mb-md">Keamanan & Pembayaran</h2>
+        
+        <div class="space-y-md">
+          <!-- Change Password -->
+          <button class="w-full flex items-center justify-between pb-md border-b border-outline-variant hover:text-primary transition-colors">
+            <div class="text-left">
+              <p class="font-label-md text-on-surface">Ubah Password</p>
+              <p class="text-label-sm text-on-surface-variant">Perbarui password akun Anda</p>
+            </div>
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+
+          <!-- Two-Factor Auth -->
+          <button class="w-full flex items-center justify-between pb-md border-b border-outline-variant hover:text-primary transition-colors">
+            <div class="text-left">
+              <p class="font-label-md text-on-surface">Keamanan Berlapis</p>
+              <p class="text-label-sm text-on-surface-variant">Lindungi akun dengan 2FA</p>
+            </div>
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+
+          <!-- Payment Methods -->
+          <button class="w-full flex items-center justify-between hover:text-primary transition-colors">
+            <div class="text-left">
+              <p class="font-label-md text-on-surface">Metode Pembayaran</p>
+              <p class="text-label-sm text-on-surface-variant">Kelola metode pembayaran Anda</p>
+            </div>
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Help & Support Section -->
+      <div class="bg-surface-container-lowest rounded-3xl p-lg border border-outline-variant">
+        <h2 class="font-headline-md text-headline-md text-on-surface mb-md">Bantuan & Dukungan</h2>
+        
+        <div class="space-y-md">
+          <!-- FAQ -->
+          <a href="#" class="block pb-md border-b border-outline-variant hover:text-primary transition-colors">
+            <p class="font-label-md text-on-surface">Pertanyaan Umum</p>
+            <p class="text-label-sm text-on-surface-variant">Temukan jawaban atas pertanyaan Anda</p>
+          </a>
+
+          <!-- Contact Support -->
+          <a href="#" class="block pb-md border-b border-outline-variant hover:text-primary transition-colors">
+            <p class="font-label-md text-on-surface">Hubungi Dukungan</p>
+            <p class="text-label-sm text-on-surface-variant">Email: support@busku.com | Chat 24/7</p>
+          </a>
+
+          <!-- Terms & Privacy -->
+          <a href="#" class="block hover:text-primary transition-colors">
+            <p class="font-label-md text-on-surface">Syarat & Privasi</p>
+            <p class="text-label-sm text-on-surface-variant">Baca kebijakan kami</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Danger Zone Section -->
+      <div class="bg-error-container/20 rounded-3xl p-lg border border-error/30">
+        <h2 class="font-headline-md text-error mb-md">Zona Berbahaya</h2>
+        
+        <div class="space-y-md">
+          <!-- Logout -->
+          <button onclick="logoutUser()" class="w-full flex items-center justify-between pb-md border-b border-error/30 hover:text-error transition-colors">
+            <div class="text-left">
+              <p class="font-label-md text-error">Keluar</p>
+              <p class="text-label-sm text-on-surface-variant">Logout dari akun Anda</p>
+            </div>
+            <span class="material-symbols-outlined text-error">logout</span>
+          </button>
+
+          <!-- Delete Account -->
+          <button class="w-full flex items-center justify-between hover:text-error transition-colors">
+            <div class="text-left">
+              <p class="font-label-md text-error">Hapus Akun</p>
+              <p class="text-label-sm text-on-surface-variant">Menghapus akun secara permanen</p>
+            </div>
+            <span class="material-symbols-outlined text-error">delete</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const API_BASE = '/stitch_busku_ticket_booking_system/backend/api';
+
+    // Dark Mode Toggle
+    function toggleDarkMode(event) {
+      event.preventDefault();
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      localStorage.setItem('darkMode', html.classList.contains('dark'));
+    }
+
+    // Check dark mode preference
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.documentElement.classList.add('dark');
+      document.getElementById('darkModeToggle').classList.add('fill-current');
+    }
+
+    // Logout Function
+    async function logoutUser() {
+      if (!confirm('Apakah Anda yakin ingin keluar?')) return;
+      
+      try {
+        const response = await fetch(`${API_BASE}/logout.php`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        const result = await response.json();
+        if (result.success) {
+          window.location.href = '/stitch_busku_ticket_booking_system/beranda_busku/code.html';
+        }
+      } catch (error) {
+        console.error('Logout failed:', error);
+        alert('Gagal logout. Silakan coba lagi.');
+      }
+    }
+  </script>
+</body>
+</html>

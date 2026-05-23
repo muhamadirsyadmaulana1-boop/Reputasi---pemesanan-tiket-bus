@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Profile - BusKu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#fb7800",
+                        "on-tertiary-fixed-variant": "#35466c",
+                        "secondary": "#994700",
+                        "on-tertiary-container": "#c1d2ff",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#ffb68b",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "outline": "#737685",
+                        "primary-container": "#0052cc",
+                        "inverse-on-surface": "#f0f1f3",
+                        "background": "#f8f9fb",
+                        "surface-bright": "#f8f9fb",
+                        "on-primary-fixed": "#001848",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-container-low": "#f3f4f6",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c3c6d6",
+                        "on-primary-container": "#c4d2ff",
+                        "tertiary-fixed": "#d8e2ff",
+                        "tertiary-container": "#495a81",
+                        "surface-dim": "#d9dadc",
+                        "on-surface-variant": "#434654",
+                        "surface-variant": "#e1e2e4",
+                        "on-secondary-fixed-variant": "#753400",
+                        "surface-container-highest": "#e1e2e4",
+                        "inverse-surface": "#2e3132",
+                        "surface-container": "#edeef0",
+                        "tertiary": "#314368",
+                        "primary": "#003d9b",
+                        "on-background": "#191c1e",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#0c56d0",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#b4c6f3",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed": "#321200",
+                        "on-secondary-container": "#592600",
+                        "on-tertiary-fixed": "#051a3e",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "surface-container-high": "#e7e8ea",
+                        "primary-fixed": "#dae2ff",
+                        "on-error": "#ffffff",
+                        "surface": "#f8f9fb",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "xl": "40px",
+                        "base": "8px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- Fixed SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-lowest dark:bg-surface-dim border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none flex flex-col py-lg px-md gap-md z-50 hidden md:flex">
+<div class="mb-xl">
+<h1 class="font-display-lg text-display-lg font-black text-primary dark:text-inverse-primary">BusKu</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Solusi Perjalanan Anda</p>
+</div>
+<nav class="flex flex-col gap-base">
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="/stitch_busku_ticket_booking_system/beranda_busku/code.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Beranda</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md text-label-md">Cari Tiket</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="/stitch_busku_ticket_booking_system/favorit_pengaturan_busku/code.html">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-label-md text-label-md">Favorit</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="/stitch_busku_ticket_booking_system/pesanan_saya_busku/code.html">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-md text-label-md">Pesanan Saya</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-primary dark:text-inverse-primary font-bold border-r-4 border-secondary bg-surface-container-low transition-all duration-200 cursor-pointer active:scale-95" href="/stitch_busku_ticket_booking_system/profil_akun_busku/code.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Pengaturan</span>
+</a>
+</nav>
+<div class="mt-auto">
+<a href="/stitch_busku_ticket_booking_system/profil_akun_busku/code.html" class="w-full inline-flex justify-center bg-primary-container text-on-primary-container py-md rounded-xl font-bold hover:opacity-90 active:scale-95 transition-all">
+            Akun
+        </a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface sticky top-0 z-50 border-b border-outline-variant shadow-sm w-full">
+<div class="flex justify-between items-center px-lg h-16 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold text-primary">BusKu</span>
+<nav class="hidden lg:flex items-center gap-lg">
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="/stitch_busku_ticket_booking_system/beranda_busku/code.html">Support</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="/stitch_busku_ticket_booking_system/cari_tiket_busku/code.html">Schedules</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="/stitch_busku_ticket_booking_system/beranda_busku/code.html">Promos</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary p-2" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary p-2" data-icon="help_outline">help_outline</button>
+<button id="darkModeToggle" class="material-symbols-outlined text-on-surface-variant hover:text-primary p-2 transition-colors" data-icon="dark_mode">dark_mode</button>
+<div class="h-10 w-10 rounded-full overflow-hidden border border-outline-variant bg-surface-container cursor-pointer group relative">
+<img alt="User Profile Avatar" data-alt="A professional headshot of a middle-aged Indonesian man with a kind smile, set against a soft-focus office background. The lighting is bright and natural, reflecting a clean corporate aesthetic. The colors are muted and professional, aligning with a trustworthy travel platform's brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe7roLRv3-Y80AkDgV2UW2W4Vlc6gEXdKTvp_ekesrhO1OU2J_fO8MyTAjKpVSAT4ffqSNKdY7wdROYzKgt23O3A41E95jfWgIzzeeU9FnPcul4SE43ezXcZaDKpTyOV9GEo2yG0fAQ4flaPKZLee1oSZUfUcKs3fVrbS8kWi9go3wiH_LxNxbM0S8Ruw9poWqHCZqA5eOlTyLyVL2cO24RMY7x_UjD2rJhbP0IMT48v6O6hN8UQ4agPcBCghPAP0IF99-JhJp9dcn"/>
+<div class="absolute right-0 top-full mt-2 bg-surface-container border border-outline-variant rounded-lg shadow-lg p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all w-48 z-50">
+<a href="/stitch_busku_ticket_booking_system/backend/auth/logout.php" class="flex items-center gap-3 px-4 py-2 text-error hover:bg-error/10 rounded transition-colors text-body-sm">
+<span class="material-symbols-outlined text-sm">logout</span> Logout
+</a>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Profile Content -->
+<main class="flex-1 w-full max-w-container-max mx-auto px-gutter py-xl">
+<div class="mb-xl">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Manajemen Akun</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Kelola informasi pribadi, keamanan, dan preferensi Anda.</p>
+<div id="profileError" class="mt-md rounded-lg border border-red-200 bg-red-50 px-lg py-md text-sm text-red-800 hidden"></div>
+</div>
+
+<!-- Tab Navigation -->
+<div class="flex gap-md border-b border-outline-variant mb-lg overflow-x-auto">
+<button id="tabAkun" class="px-lg py-md font-label-md text-label-md border-b-2 border-primary text-primary cursor-pointer active:scale-95 transition-all whitespace-nowrap flex items-center gap-sm" onclick="switchTab('akun')">
+<span class="material-symbols-outlined">person</span>
+<span>Akun</span>
+</button>
+<button id="tabPengaturan" class="px-lg py-md font-label-md text-label-md border-b-2 border-transparent text-on-surface-variant hover:text-primary cursor-pointer active:scale-95 transition-all whitespace-nowrap flex items-center gap-sm" onclick="switchTab('pengaturan')">
+<span class="material-symbols-outlined">tune</span>
+<span>Pengaturan</span>
+</button>
+</div>
+
+<!-- Profile Section -->
+<div id="akunTab" class="block">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<!-- Profile Picture Section (Column 1-4) -->
+<section class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex flex-col items-center text-center">
+<div class="relative group mb-md">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-primary-fixed ring-4 ring-primary-container ring-opacity-20 shadow-lg">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A close-up portrait of a professional man with a friendly expression. He is wearing a clean white shirt, and the background is a minimalist, brightly lit modern interior. The shot is high-quality, focusing on clarity and approachability, suitable for a high-end transit application profile page." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBZRZ2ErbRtl3HJ93yXjxXyfgvbzr9jWl7EJVldYvHmLbov7_bfI1iUlXx-pn_KG0n12SPV6DCar9uuN2UzkwYqVVbQZU505bXOC5lLxed_yPtYLDlqLmS1MNGBGHBvEy8NIJ8FZKEymudjcr6qXew7Vs9voB0RNZJfm1x1SAYsc7uPHYy-PTRKzgDVrKYFLNos1f2au-qXS3Kj-JrPn4UgwqSXUL6LrbvIwOOajn7FNj4ZRwX6vm1QHdpkXfK0XZiEoq1W3J1Ca71"/>
+</div>
+<button class="absolute bottom-1 right-1 bg-secondary-container text-white p-2 rounded-full shadow-md hover:scale-110 transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="photo_camera">photo_camera</span>
+</button>
+</div>
+<h3 id="profileName" class="font-headline-sm text-headline-sm text-on-surface">Aditya Pratama</h3>
+<p id="profileSubtitle" class="font-body-sm text-body-sm text-on-surface-variant mb-md">Akun aktif</p>
+<div class="w-full bg-surface-container-low rounded-lg p-sm border border-outline-variant">
+<p class="font-label-md text-label-md text-primary mb-1">KELENGKAPAN PROFIL</p>
+<div class="w-full bg-outline-variant h-2 rounded-full overflow-hidden">
+<div class="bg-primary w-4/5 h-full"></div>
+</div>
+<p class="text-right text-xs mt-1 font-bold text-on-surface-variant">80%</p>
+</div>
+</div>
+</section>
+
+<!-- Information Forms (Column 5-12) -->
+<div class="lg:col-span-8 space-y-lg">
+<!-- Personal Information -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+<h3 class="font-headline-sm text-headline-sm">Informasi Pribadi</h3>
+</div>
+<a href="/stitch_busku_ticket_booking_system/landing_login_busku/code.html" class="text-primary font-label-md text-label-md hover:underline">Ubah</a>
+</div>
+<div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-on-surface-variant">NAMA LENGKAP</label>
+<input id="fullNameInput" class="w-full h-12 px-md border border-outline-variant rounded-lg bg-surface-container-low focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md" readonly="" type="text" title="Full Name" value="Aditya Pratama"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-on-surface-variant">ALAMAT EMAIL</label>
+<input id="emailInput" class="w-full h-12 px-md border border-outline-variant rounded-lg bg-surface-container-low focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md" readonly="" type="email" title="Alamat Email" value="aditya.p@example.id"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-on-surface-variant">NOMOR TELEPON</label>
+<div class="flex">
+<span class="flex items-center justify-center h-12 px-3 border-y border-l border-outline-variant rounded-l-lg bg-surface-container text-on-surface-variant font-body-md">+62</span>
+<input id="phoneInput" class="w-full h-12 px-md border border-outline-variant rounded-r-lg bg-surface-container-low focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md" readonly="" type="tel" title="Nomor Telepon" value="81234567890"/>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Account Security -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="lock">lock</span>
+<h3 class="font-headline-sm text-headline-sm">Keamanan Akun</h3>
+</div>
+<div class="p-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md p-md bg-surface-container-low border border-outline-variant rounded-lg mb-lg">
+<div>
+<p class="font-headline-sm text-headline-sm mb-1">Autentikasi Dua Faktor</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Menambah lapisan keamanan tambahan untuk akun Anda.</p>
+</div>
+<div class="relative inline-block w-12 h-6 rounded-full bg-outline-variant cursor-pointer transition-colors">
+<div class="absolute left-1 top-1 bg-white w-4 h-4 rounded-full shadow-sm transition-transform"></div>
+</div>
+</div>
+<form class="space-y-md">
+<h4 class="font-label-md text-label-md text-primary uppercase">Ubah Kata Sandi</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-on-surface-variant">KATA SANDI SAAT INI</label>
+<input class="w-full h-12 px-md border border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md" placeholder="••••••••" type="password"/>
+</div>
+<div class="md:col-start-1 space-y-1">
+<label class="font-label-md text-label-md text-on-surface-variant">KATA SANDI BARU</label>
+<input class="w-full h-12 px-md border border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md" placeholder="Min. 8 karakter" type="password"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-on-surface-variant">KONFIRMASI KATA SANDI BARU</label>
+<input class="w-full h-12 px-md border border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div class="flex justify-end pt-md">
+<button type="button" class="bg-secondary-container text-white px-xl py-md rounded-lg font-label-md text-label-md hover:shadow-lg active:scale-95 transition-all">
+PERBARUI KATA SANDI
+</button>
+</div>
+</form>
+</div>
+</section>
+
+<!-- Linked Accounts -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="link">link</span>
+<h3 class="font-headline-sm text-headline-sm">Akun Tertaut</h3>
+</div>
+<div class="p-lg space-y-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 flex items-center justify-center bg-surface-container border border-outline-variant rounded-lg">
+<span class="material-symbols-outlined text-on-surface" data-icon="google">mail</span>
+</div>
+<div>
+<p class="font-body-md font-bold">Akun Google</p>
+<p id="linkedGoogleEmail" class="text-body-sm text-on-surface-variant">-</p>
+</div>
+</div>
+<button class="text-error font-label-md text-label-md hover:underline">Putuskan</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+
+<!-- Settings Tab -->
+<div id="pengaturanTab" class="hidden">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+<!-- Settings & Preferences -->
+<section class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="tune">tune</span>
+<h3 class="font-headline-sm text-headline-sm">Preferensi Aplikasi</h3>
+</div>
+<div class="p-lg space-y-lg">
+<div class="flex items-center justify-between pb-lg border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<div>
+<p class="font-body-md font-bold">Notifikasi</p>
+<p class="text-body-sm text-on-surface-variant">Terima pemberitahuan perjalanan, promo, dan keamanan.</p>
+</div>
+</div>
+<div class="space-y-2 text-right">
+<label class="inline-flex items-center gap-2 text-body-sm font-medium">
+<input type="checkbox" class="h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary" checked /> Email
+</label>
+<label class="inline-flex items-center gap-2 text-body-sm font-medium">
+<input type="checkbox" class="h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary" /> SMS
+</label>
+</div>
+</div>
+<div class="flex items-center justify-between pb-lg border-b border-outline-variant">
+<div class="flex items-center gap-md flex-grow">
+<span class="material-symbols-outlined text-primary">privacy_tip</span>
+<div>
+<p class="font-body-md font-bold">Privasi</p>
+<p class="text-body-sm text-on-surface-variant">Kontrol data yang dibagikan oleh aplikasi.</p>
+</div>
+</div>
+<div class="inline-flex items-center gap-2 rounded-full bg-surface-container p-2 border border-outline-variant">
+<span class="text-body-sm">Dibatasi</span>
+</div>
+</div>
+<div class="flex items-center justify-between pb-lg border-b border-outline-variant">
+<div class="flex items-center gap-md flex-grow">
+<span class="material-symbols-outlined text-primary">language</span>
+<div>
+<p class="font-body-md font-bold">Bahasa</p>
+<p class="text-body-sm text-on-surface-variant">Atur bahasa tampilan aplikasi.</p>
+</div>
+</div>
+<select class="h-10 px-md border border-outline-variant rounded-lg bg-surface-container-low focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-sm" title="Bahasa">
+<option selected>Bahasa Indonesia</option>
+<option>English</option>
+<option>中文</option>
+</select>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+<div>
+<p class="font-body-md font-bold">Ganti Akun</p>
+<p class="text-body-sm text-on-surface-variant">Masuk dengan akun lain atau keluar.</p>
+</div>
+</div>
+<a href="/stitch_busku_ticket_booking_system/backend/auth/logout.php" class="px-lg py-2 bg-error text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">
+Logout
+</a>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-highest border-t border-outline-variant mt-xl">
+<div class="w-full py-xl px-gutter flex flex-col md:flex-row justify-between items-center gap-md max-w-container-max mx-auto">
+<div class="text-center md:text-left">
+<span class="font-headline-sm text-headline-sm font-black text-primary">BusKu</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">© 2024 BusKu Indonesia. Reliable Transit Solutions.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="text-on-surface-variant font-body-sm hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-body-sm hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-body-sm hover:text-secondary transition-colors" href="#">Safety Guide</a>
+<a class="text-on-surface-variant font-body-sm hover:text-secondary transition-colors" href="#">Partner with Us</a>
+</div>
+</div>
+</footer>
+</div>
+<!-- Dark Mode Script -->
+<script>
+// Tab Switching Function
+function switchTab(tab) {
+  const akunTab = document.getElementById('akunTab');
+  const pengaturanTab = document.getElementById('pengaturanTab');
+  const tabAkunBtn = document.getElementById('tabAkun');
+  const tabPengaturanBtn = document.getElementById('tabPengaturan');
+  
+  if (tab === 'akun') {
+    akunTab.classList.remove('hidden');
+    pengaturanTab.classList.add('hidden');
+    tabAkunBtn.classList.add('border-b-2', 'border-primary', 'text-primary');
+    tabAkunBtn.classList.remove('border-transparent', 'text-on-surface-variant');
+    tabPengaturanBtn.classList.remove('border-primary', 'text-primary');
+    tabPengaturanBtn.classList.add('border-transparent', 'text-on-surface-variant');
+  } else if (tab === 'pengaturan') {
+    akunTab.classList.add('hidden');
+    pengaturanTab.classList.remove('hidden');
+    tabPengaturanBtn.classList.add('border-b-2', 'border-primary', 'text-primary');
+    tabPengaturanBtn.classList.remove('border-transparent', 'text-on-surface-variant');
+    tabAkunBtn.classList.remove('border-primary', 'text-primary');
+    tabAkunBtn.classList.add('border-transparent', 'text-on-surface-variant');
+  }
+}
+
+// Initialize dark mode
+function initDarkMode() {
+  const htmlElement = document.documentElement;
+  const darkModeSwitch = document.getElementById('darkModeSwitch');
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  
+  // Check localStorage for dark mode preference
+  const isDarkMode = localStorage.getItem('darkMode') === 'true';
+  
+  // Set initial state
+  if (isDarkMode) {
+    htmlElement.classList.add('dark');
+    if (darkModeSwitch) darkModeSwitch.checked = true;
+  } else {
+    htmlElement.classList.remove('dark');
+    if (darkModeSwitch) darkModeSwitch.checked = false;
+  }
+  
+  // Toggle dark mode
+  function toggleDarkMode() {
+    const isDark = htmlElement.classList.toggle('dark');
+    localStorage.setItem('darkMode', isDark);
+    if (darkModeSwitch) darkModeSwitch.checked = isDark;
+  }
+  
+  // Event listeners
+  if (darkModeSwitch) {
+    darkModeSwitch.addEventListener('change', toggleDarkMode);
+  }
+  if (darkModeToggle) {
+    darkModeToggle.addEventListener('click', toggleDarkMode);
+  }
+}
+
+async function loadProfileData() {
+  try {
+    const profileUrl = '/stitch_busku_ticket_booking_system/backend/api/get_user_data.php';
+    console.log('Fetching profile data from', profileUrl);
+    const response = await fetch(profileUrl, { credentials: 'same-origin' });
+    console.log('Response status:', response.status);
+    
+    const profileError = document.getElementById('profileError');
+    if (!response.ok) {
+      try {
+        const errorData = await response.json();
+        console.log('API Error:', errorData);
+        if (profileError) {
+          profileError.textContent = errorData.message || 'Gagal memuat data akun. Status: ' + response.status;
+          profileError.classList.remove('hidden');
+        }
+      } catch (e) {
+        if (profileError) {
+          profileError.textContent = 'Gagal memuat data akun (HTTP ' + response.status + '). Pastikan Anda telah login.';
+          profileError.classList.remove('hidden');
+        }
+      }
+      return;
+    }
+
+    const result = await response.json();
+    if (!result.success || !result.data) {
+      if (profileError) {
+        profileError.textContent = result.message || 'Data akun tidak tersedia. Silakan login ulang.';
+        profileError.classList.remove('hidden');
+      }
+      return;
+    }
+
+    const user = result.data;
+    const profileName = document.getElementById('profileName');
+    const profileSubtitle = document.getElementById('profileSubtitle');
+    const fullNameInput = document.getElementById('fullNameInput');
+    const emailInput = document.getElementById('emailInput');
+    const phoneInput = document.getElementById('phoneInput');
+    const linkedGoogleEmail = document.getElementById('linkedGoogleEmail');
+
+    if (profileName) profileName.textContent = user.full_name || 'Pengguna BusKu';
+    if (linkedGoogleEmail) linkedGoogleEmail.textContent = user.email || 'Tidak tertaut';
+    if (fullNameInput) fullNameInput.value = user.full_name || '';
+    if (emailInput) emailInput.value = user.email || '';
+    if (phoneInput) phoneInput.value = user.phone || '';
+    const summaryEmail = document.getElementById('summaryEmail');
+    const summaryPhone = document.getElementById('summaryPhone');
+    if (summaryEmail) summaryEmail.textContent = user.email || '-';
+    if (summaryPhone) summaryPhone.textContent = user.phone ? `+62 ${user.phone}` : '-';
+    if (profileSubtitle) profileSubtitle.textContent = user.email ? `Masuk sebagai ${user.email}` : 'Akun aktif';
+    if (profileError) profileError.classList.add('hidden');
+  } catch (error) {
+    const profileError = document.getElementById('profileError');
+    if (profileError) {
+      profileError.textContent = 'Terjadi kesalahan saat memuat data akun.';
+      profileError.classList.remove('hidden');
+    }
+    console.error('Failed to load profile data:', error);
+  }
+}
+
+// Run on page load
+document.addEventListener('DOMContentLoaded', () => {
+  initDarkMode();
+  loadProfileData();
+});
+</script>
+<!-- Mobile Bottom Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant flex justify-around items-center h-16 z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="../beranda_busku/code.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-medium uppercase">Beranda</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="../pesanan_saya_busku/code.html">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span class="text-[10px] font-medium uppercase">Pesanan</span>
+</a>
+<a class="flex flex-col items-center justify-center -mt-8 bg-secondary-container text-white w-14 h-14 rounded-full shadow-lg border-4 border-background" href="../cari_tiket_busku/code.html">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="../cari_tiket_busku/code.html">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="text-[10px] font-medium uppercase">Rute</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="./code.html">
+<span class="material-symbols-filled" data-icon="person">person</span>
+<span class="text-[10px] font-bold uppercase">Akun</span>
+</a>
+</nav>
+</body></html>

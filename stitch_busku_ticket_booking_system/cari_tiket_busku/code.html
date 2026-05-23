@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<title>Cari Tiket Bus | BusKu</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e1e2e4",
+                    "on-primary-container": "#c4d2ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#321200",
+                    "on-background": "#191c1e",
+                    "surface-container-highest": "#e1e2e4",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#ffdbc8",
+                    "inverse-surface": "#2e3132",
+                    "surface-bright": "#f8f9fb",
+                    "on-error-container": "#93000a",
+                    "background": "#f8f9fb",
+                    "tertiary-fixed": "#d8e2ff",
+                    "on-surface-variant": "#434654",
+                    "on-primary-fixed": "#001848",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#d9dadc",
+                    "surface-container-high": "#e7e8ea",
+                    "secondary": "#994700",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#592600",
+                    "tertiary-fixed-dim": "#b4c6f3",
+                    "surface-container-low": "#f3f4f6",
+                    "surface": "#f8f9fb",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#35466c",
+                    "inverse-primary": "#b2c5ff",
+                    "on-surface": "#191c1e",
+                    "tertiary": "#314368",
+                    "outline-variant": "#c3c6d6",
+                    "outline": "#737685",
+                    "surface-tint": "#0c56d0",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "on-tertiary-fixed": "#051a3e",
+                    "surface-container": "#edeef0",
+                    "primary-fixed": "#dae2ff",
+                    "primary-container": "#0052cc",
+                    "secondary-container": "#fb7800",
+                    "on-secondary-fixed-variant": "#753400",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "secondary-fixed-dim": "#ffb68b",
+                    "primary": "#003d9b",
+                    "on-tertiary-container": "#c1d2ff",
+                    "inverse-on-surface": "#f0f1f3",
+                    "tertiary-container": "#495a81",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1200px",
+                    "lg": "24px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ticket-dashed-line {
+            background-image: linear-gradient(to bottom, #737685 50%, rgba(255, 255, 255, 0) 0%);
+            background-position: right;
+            background-size: 1px 12px;
+            background-repeat: repeat-y;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(10px); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.3s ease-out; }
+        .animate-fadeOut { animation: fadeOut 0.3s ease-out; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-lowest dark:bg-surface-dim h-screen w-64 fixed left-0 top-0 border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none flex flex-col py-lg px-md gap-md z-50">
+<div class="mb-xl">
+<h1 class="font-display-lg text-display-lg font-black text-primary dark:text-inverse-primary">BusKu</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Solusi Perjalanan Anda</p>
+</div>
+<nav class="flex flex-col gap-xs flex-grow">
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="../beranda_busku/code.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Beranda</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-primary dark:text-inverse-primary font-bold border-r-4 border-secondary bg-surface-container-low transition-all duration-200 cursor-pointer active:scale-95" href="./code.html">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md text-label-md">Cari Tiket</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="../favorit_pengaturan_busku/code.html">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-label-md text-label-md">Favorit</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="../pesanan_saya_busku/code.html">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-md text-label-md">Pesanan Saya</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95" href="/stitch_busku_ticket_booking_system/profil_akun_busku/code.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Pengaturan</span>
+</a>
+</nav>
+<a href="/stitch_busku_ticket_booking_system/profil_akun_busku/code.html" class="mt-auto w-full inline-flex justify-center bg-primary-container text-on-primary-container py-md rounded-xl font-label-md text-label-md hover:opacity-90 transition-opacity active:scale-95">
+            Akun
+        </a>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface-container-lowest dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex items-center justify-between px-gutter w-auto z-40">
+<div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">Cari Tiket Bus</span>
+</div>
+<div class="flex items-center gap-md">
+<button id="darkModeToggleCari" class="material-symbols-outlined text-on-surface-variant hover:text-primary p-1 transition-colors" data-icon="dark_mode" title="Toggle Dark Mode">dark_mode</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-24 pb-xl px-gutter max-w-7xl mx-auto">
+<!-- Search Header Info -->
+<section class="mb-xl">
+<div class="space-y-md max-w-3xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Pilih Tiket Bus</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Pilih rute yang tersedia dari daftar, lalu lihat jadwal yang ada.</p>
+<div class="rounded-3xl border border-outline-variant bg-surface-container-lowest p-lg shadow-sm">
+<div class="grid gap-sm grid-cols-1 md:grid-cols-3">
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="originSelect">Asal Perjalanan</label>
+<select id="originSelect" class="rounded-xl border border-outline-variant bg-surface p-md text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+<option value="">Pilih Kota Asal</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="destinationSelect">Tujuan Perjalanan</label>
+<select id="destinationSelect" class="rounded-xl border border-outline-variant bg-surface p-md text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+<option value="">Pilih Tujuan</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="departureDateInput">Tanggal Berangkat</label>
+<div id="calendarContainer" class="relative">
+<button id="calendarToggle" class="w-full rounded-xl border border-outline-variant bg-surface p-md text-body-sm text-on-surface hover:bg-surface-container-low focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all flex items-center justify-between">
+<span id="selectedDateDisplay">Pilih Tanggal</span>
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+</button>
+<div id="calendarPopup" class="hidden absolute top-full left-0 mt-xs bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg z-50 p-md w-72">
+<div class="flex items-center justify-between mb-md">
+<button id="prevMonthBtn" class="material-symbols-outlined text-on-surface hover:text-primary transition-colors">navigate_before</button>
+<h3 id="currentMonthYear" class="font-label-md text-label-md text-on-surface flex-1 text-center"></h3>
+<button id="nextMonthBtn" class="material-symbols-outlined text-on-surface hover:text-primary transition-colors">navigate_next</button>
+</div>
+<div class="grid grid-cols-7 gap-xs mb-sm">
+<div class="text-label-sm font-label-sm text-on-surface-variant text-center">Sen</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant text-center">Sel</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant text-center">Rab</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant text-center">Kam</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant text-center">Jum</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant text-center">Sab</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant text-center">Ming</div>
+</div>
+<div id="calendarDays" class="grid grid-cols-7 gap-xs"></div>
+<div class="mt-md pt-md border-t border-outline-variant flex gap-sm">
+<button id="todayBtn" class="flex-1 py-xs px-sm rounded-lg bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm hover:opacity-90 transition-opacity">Hari Ini</button>
+<button id="clearDateBtn" class="flex-1 py-xs px-sm rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:opacity-90 transition-opacity border border-outline-variant">Bersihkan</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<input id="departureDateInput" type="date" class="hidden" />
+</div>
+<div class="flex flex-col gap-sm md:flex-row md:items-end md:justify-between mt-lg">
+<button id="searchButton" onclick="showInvoice()" class="w-full md:w-auto inline-flex justify-center bg-secondary-container text-on-secondary-container py-md px-lg rounded-xl font-label-md text-label-md hover:bg-secondary transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+Tampilkan Tiket
+</button>
+<span id="searchFeedback" class="text-label-sm text-on-surface-variant"></span>
+</div>
+</div>
+<div id="invoiceCard" class="hidden mt-xl rounded-3xl border border-outline-variant bg-surface-container-lowest p-lg shadow-sm">
+<div class="flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Invoice Pemesanan</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ringkasan Tiket</h3>
+</div>
+<span class="material-symbols-outlined text-primary">receipt_long</span>
+</div>
+<div class="grid gap-sm grid-cols-1 md:grid-cols-2">
+<div class="rounded-2xl bg-surface p-md">
+<p class="text-label-sm text-on-surface-variant">Asal</p>
+<p id="invoiceOrigin" class="font-label-md text-label-md text-on-surface">-</p>
+</div>
+<div class="rounded-2xl bg-surface p-md">
+<p class="text-label-sm text-on-surface-variant">Tujuan</p>
+<p id="invoiceDestination" class="font-label-md text-label-md text-on-surface">-</p>
+</div>
+<div class="rounded-2xl bg-surface p-md">
+<p class="text-label-sm text-on-surface-variant">Tanggal</p>
+<p id="invoiceDate" class="font-label-md text-label-md text-on-surface">-</p>
+</div>
+<div class="rounded-2xl bg-surface p-md">
+<p class="text-label-sm text-on-surface-variant">Durasi Estimasi</p>
+<p id="invoiceDuration" class="font-label-md text-label-md text-on-surface">-</p>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="rounded-2xl bg-primary-container p-lg text-on-primary-container">
+<p class="font-label-sm text-label-sm">Total Estimasi Harga</p>
+<p id="invoicePrice" class="font-headline-sm text-headline-sm">Rp -</p>
+</div>
+<div class="text-label-sm text-on-surface-variant">Invoice ini adalah ringkasan estimasi harga. Klik Lihat Tiket untuk menampilkan hasil pencarian.</div>
+</div>
+<div class="flex flex-col gap-sm sm:flex-row sm:items-center">
+<button id="confirmInvoiceButton" onclick="confirmInvoice()" class="w-full sm:w-auto inline-flex justify-center bg-primary text-on-primary py-md px-lg rounded-xl font-label-md text-label-md hover:opacity-90 transition-opacity">Lihat Tiket</button>
+<button id="closeInvoiceButton" onclick="hideInvoice()" class="w-full sm:w-auto inline-flex justify-center bg-surface-container text-on-surface py-md px-lg rounded-xl font-label-md text-label-md border border-outline-variant hover:bg-surface-container-high transition-all">Tutup</button>
+</div>
+</div>
+</div>
+</section>
+
+<div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-gutter overflow-y-auto">
+  <div class="w-full max-w-2xl max-h-[90vh] rounded-3xl bg-white shadow-2xl overflow-hidden flex flex-col min-h-0">
+    <!-- Header (Fixed) -->
+    <div class="flex items-start justify-between gap-md p-lg border-b border-outline-variant flex-shrink-0">
+      <div>
+        <p class="text-label-sm text-label-sm text-on-surface-variant">Invoice Pemesanan</p>
+        <h3 class="font-headline-lg text-headline-lg text-on-surface">Konfirmasi Pemesanan</h3>
+      </div>
+      <button type="button" onclick="closeBookingModal()" class="material-symbols-outlined text-2xl text-on-surface hover:text-primary">close</button>
+    </div>
+
+    <!-- Content (Scrollable) -->
+    <div class="flex-1 overflow-y-auto p-lg space-y-lg">
+      <!-- Passenger Info (Read-only) -->
+      <div class="pb-lg border-b border-outline-variant">
+        <p class="text-label-sm text-on-surface-variant mb-md">Info Penumpang</p>
+        <div class="grid gap-md grid-cols-1 lg:grid-cols-2">
+          <div>
+            <p class="text-label-sm text-label-sm text-on-surface-variant">Nama</p>
+            <p id="invoicePassengerName" class="font-label-md text-label-md text-on-surface">-</p>
+          </div>
+          <div>
+            <p class="text-label-sm text-label-sm text-on-surface-variant">Email</p>
+            <p id="invoicePassengerEmail" class="font-label-md text-label-md text-on-surface">-</p>
+          </div>
+          <div class="lg:col-span-2">
+            <p class="text-label-sm text-label-sm text-on-surface-variant">No. Telepon</p>
+            <p id="invoicePassengerPhone" class="font-label-md text-label-md text-on-surface">-</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Route & Ticket Info -->
+      <div class="pb-lg border-b border-outline-variant">
+        <p class="text-label-sm text-on-surface-variant mb-md">Detail Perjalanan</p>
+        <div class="grid gap-md grid-cols-1 lg:grid-cols-3">
+          <div>
+            <p class="text-label-sm text-label-sm text-on-surface-variant">Rute</p>
+            <p id="invoiceRouteInfo" class="font-label-md text-label-md text-on-surface">-</p>
+          </div>
+          <div>
+            <p class="text-label-sm text-label-sm text-on-surface-variant">Tanggal</p>
+            <p id="invoiceRouteDate" class="font-label-md text-label-md text-on-surface">-</p>
+          </div>
+          <div>
+            <p class="text-label-sm text-label-sm text-on-surface-variant">Kursi</p>
+            <p id="invoiceSeatInfo" class="font-label-md text-label-md text-on-surface">-</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promo Code (server-issued only) -->
+      <div class="pb-lg border-b border-outline-variant">
+        <label class="flex flex-col gap-2">
+          <span class="font-label-sm text-label-sm text-on-surface-variant">Kode Promo (Diberikan oleh sistem)</span>
+          <div class="flex gap-2">
+            <select id="invoicePromoSelect" class="flex-grow rounded-2xl border border-outline-variant bg-surface p-md text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20"></select>
+            <button type="button" onclick="applyPromoCodeInvoice()" class="bg-secondary-container text-on-secondary-container px-lg py-md rounded-2xl font-label-md text-label-md hover:bg-secondary transition-all">Terapkan</button>
+          </div>
+        </label>
+      </div>
+
+      <!-- Ticket Quantity -->
+      <div class="pb-lg border-b border-outline-variant mb-lg flex justify-between items-center">
+        <label class="font-label-sm text-label-sm text-on-surface-variant">Jumlah Tiket</label>
+        <select id="invoiceTicketQuantity" class="rounded-2xl border border-outline-variant bg-surface px-md py-2 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20" onchange="handleQuantityChange()">
+          <option value="1" selected>1 Penumpang</option>
+          <option value="2">2 Penumpang</option>
+          <option value="3">3 Penumpang</option>
+          <option value="4">4 Penumpang</option>
+        </select>
+      </div>
+
+      <!-- Price Summary -->
+      <div class="p-md bg-surface-container rounded-2xl">
+        <div class="flex justify-between items-center mb-md pb-md border-b border-outline-variant">
+          <span class="text-label-md text-on-surface">Harga Tiket</span>
+          <span id="invoiceTotalPrice" class="font-label-md text-on-surface">Rp 0</span>
+        </div>
+        <div class="flex justify-between items-center mb-md pb-md border-b border-outline-variant">
+          <div class="flex flex-col">
+            <span class="text-label-md text-on-surface">Diskon</span>
+            <span id="invoiceDiscountPercent" class="text-label-sm text-on-surface-variant">-</span>
+          </div>
+          <span id="invoiceDiscount" class="font-label-md text-error">Rp 0</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="font-label-lg text-on-surface font-bold">Total Pembayaran</span>
+          <span id="invoiceFinalPrice" class="font-headline-md text-primary font-bold">Rp 0</span>
+        </div>
+      </div>
+
+      <p id="invoiceFeedback" class="text-sm text-error"></p>
+    </div>
+
+    <!-- Footer (Fixed) -->
+    <div class="border-t border-outline-variant p-lg bg-white flex-shrink-0">
+      <div class="flex flex-col gap-sm sm:flex-row sm:justify-end">
+        <button type="button" onclick="closeBookingModal()" class="w-full sm:w-auto inline-flex justify-center bg-surface-container text-on-surface py-md px-lg rounded-xl font-label-md text-label-md border border-outline-variant hover:bg-surface-container-high transition-all">Batal</button>
+        <button type="button" onclick="confirmInvoiceBooking()" class="w-full sm:w-auto inline-flex justify-center bg-secondary-container text-on-secondary-container py-md px-lg rounded-xl font-label-md text-label-md hover:bg-secondary transition-all">Konfirmasi Pemesanan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</section>
+<!-- Destination Recommendations -->
+<section id="recommendationsSection" class="hidden mb-xl">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">Rekomendasi Tujuan Populer</h3>
+<div id="recommendationsContainer" class="grid gap-md grid-cols-1 md:grid-cols-2 lg:grid-cols-3"></div>
+</section>
+<!-- Results List -->
+<div class="flex-grow flex flex-col gap-md">
+    <div id="resultsContainer" class="flex-grow flex flex-col gap-md"></div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-container-highest w-full mt-auto border-t border-outline-variant dark:border-outline flex flex-col md:flex-row justify-between items-center py-md px-gutter ml-64">
+<div class="flex flex-col gap-xs">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">BusKu</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 BusKu Indonesia. Transportasi Aman dan Nyaman.</p>
+</div>
+<div class="flex gap-lg mt-md md:mt-0">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Tentang Kami</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Pusat Bantuan</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Syarat &amp; Ketentuan</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Kebijakan Privasi</a>
+</div>
+</footer>
+<!-- Transitland Search + Dark Mode Script -->
+<script>
+let currentCalendarDate = new Date();
+const ENDPOINT_BASE = '/stitch_busku_ticket_booking_system/backend/api';
+
+// ============= FUNCTIONS FOR API INTEGRATION =============
+
+async function fetchJson(url) {
+  // send same-origin credentials so session cookies are included
+  const response = await fetch(url, { credentials: 'same-origin' });
+  const text = await response.text();
+
+  if (!response.ok) {
+    console.error('Fetch failed:', url, response.status, text);
+    throw new Error(`HTTP ${response.status} - ${text || response.statusText}`);
+  }
+
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    console.error('Invalid JSON response from:', url, 'content:', text);
+    throw new Error('Response bukan JSON yang valid dari server. Periksa API atau jalankan dari server web.');
+  }
+}
+
+async function loadOrigins() {
+  try {
+    const url = '/stitch_busku_ticket_booking_system/backend/api/get_destinations.php?type=origins';
+    console.log('Fetching origins from:', url);
+    
+    const data = await fetchJson(url);
+    
+    console.log('Response:', data);
+    
+    if (data.success && data.data && data.data.origins) {
+      const originSelect = document.getElementById('originSelect');
+      originSelect.innerHTML = '<option value="">Pilih Kota Asal</option>';
+      
+      data.data.origins.forEach(origin => {
+        const option = document.createElement('option');
+        option.value = origin;
+        option.textContent = origin;
+        originSelect.appendChild(option);
+      });
+      
+      console.log('Origins loaded:', data.data.origins);
+    } else {
+      console.error('No origins data in response:', data);
+      const originSelect = document.getElementById('originSelect');
+      originSelect.innerHTML = '<option value="">Error: ' + (data.message || 'Tidak ada data') + '</option>';
+    }
+  } catch (error) {
+    console.error('Error loading origins:', error);
+    const originSelect = document.getElementById('originSelect');
+    originSelect.innerHTML = '<option value="">Error: ' + error.message + '</option>';
+  }
+}
+
+async function loadDestinations(origin) {
+  const destinationSelect = document.getElementById('destinationSelect');
+  try {
+    const data = await fetchJson(`/stitch_busku_ticket_booking_system/backend/api/get_destinations.php?type=destinations&origin=${encodeURIComponent(origin)}`);
+    
+    destinationSelect.innerHTML = '<option value="">Pilih Tujuan</option>';
+    
+    if (data.success && data.data.destinations) {
+      data.data.destinations.forEach(dest => {
+        const option = document.createElement('option');
+        option.value = dest.city;
+        option.textContent = dest.city;
+        option.dataset.price = dest.estimatedPrice;
+        option.dataset.duration = dest.estimatedDuration;
+        option.dataset.popular = dest.popular;
+        destinationSelect.appendChild(option);
+      });
+      
+      destinationSelect.disabled = false;
+      updateSearchButtonState();
+      
+      // Load recommendations for this origin
+      loadRecommendations(origin);
+    }
+  } catch (error) {
+    console.error('Error loading destinations:', error);
+    destinationSelect.disabled = true;
+  }
+}
+
+async function loadRecommendations(origin) {
+  try {
+    const data = await fetchJson(`/stitch_busku_ticket_booking_system/backend/api/get_destinations.php?type=destinations&origin=${encodeURIComponent(origin)}`);
+    
+    if (data.success && data.data.destinations) {
+      const recommendations = data.data.destinations.filter(d => d.popular);
+      const container = document.getElementById('recommendationsContainer');
+      const section = document.getElementById('recommendationsSection');
+      
+      if (recommendations.length > 0) {
+        container.innerHTML = '';
+        recommendations.forEach(rec => {
+          const card = document.createElement('div');
+          card.className = 'bg-surface-container-lowest border border-outline-variant rounded-xl p-lg hover:shadow-md transition-all cursor-pointer group';
+          card.innerHTML = `
+            <div class="flex items-start justify-between mb-md">
+              <div>
+                <h4 class="font-headline-sm text-headline-sm text-on-surface">${origin}</h4>
+                <p class="text-label-sm text-on-surface-variant">→</p>
+                <h4 class="font-headline-sm text-headline-sm text-primary">${rec.city}</h4>
+              </div>
+              <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">trending_up</span>
+            </div>
+            <div class="space-y-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-label-sm text-on-surface-variant">Harga Mulai:</span>
+                <span class="font-label-md text-label-md text-secondary">Rp ${rec.estimatedPrice.toLocaleString('id-ID')}</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-label-sm text-on-surface-variant">Durasi:</span>
+                <span class="font-label-sm text-label-sm text-on-surface">${rec.estimatedDuration}</span>
+              </div>
+            </div>
+            <button class="w-full mt-md py-sm px-md rounded-lg bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm hover:opacity-90 transition-opacity">
+              Pilih Rute
+            </button>
+          `;
+          
+          card.addEventListener('click', () => {
+            document.getElementById('originSelect').value = origin;
+            document.getElementById('destinationSelect').value = rec.city;
+            searchBusRoutes();
+          });
+          
+          container.appendChild(card);
+        });
+        section.classList.remove('hidden');
+      } else {
+        section.classList.add('hidden');
+      }
+    }
+  } catch (error) {
+    console.error('Error loading recommendations:', error);
+  }
+}
+
+function updateSearchButtonState() {
+  const origin = document.getElementById('originSelect').value;
+  const destination = document.getElementById('destinationSelect').value;
+  const departureDate = document.getElementById('departureDateInput').value;
+  const button = document.getElementById('searchButton');
+  button.disabled = !origin || !destination || !departureDate;
+}
+
+async function applyDiscountToInvoice(invoicePrice) {
+  const urlParams = new URLSearchParams(window.location.search);
+  const promoCode = urlParams.get('promo');
+  
+  if (!promoCode) {
+    return invoicePrice; // No promo, return original price
+  }
+  
+  try {
+    const data = await fetchJson(`/stitch_busku_ticket_booking_system/backend/api/apply_discount.php?promo_code=${encodeURIComponent(promoCode)}&original_price=${invoicePrice}`);
+    
+    if (data.success && data.data.discount_amount > 0) {
+      return data.data.final_price;
+    }
+    return invoicePrice;
+  } catch (error) {
+    console.error('Error applying discount:', error);
+    return invoicePrice;
+  }
+}
+
+function showInvoice() {
+  const origin = document.getElementById('originSelect').value;
+  const destinationSelect = document.getElementById('destinationSelect');
+  const destination = destinationSelect.value;
+  const departureDate = document.getElementById('departureDateInput').value;
+  const feedback = document.getElementById('searchFeedback');
+  const invoiceCard = document.getElementById('invoiceCard');
+  const invoiceOrigin = document.getElementById('invoiceOrigin');
+  const invoiceDestination = document.getElementById('invoiceDestination');
+  const invoiceDate = document.getElementById('invoiceDate');
+  const invoiceDuration = document.getElementById('invoiceDuration');
+  const invoicePrice = document.getElementById('invoicePrice');
+
+  if (!origin || !destination || !departureDate) {
+    feedback.textContent = 'Lengkapi asal, tujuan, dan tanggal keberangkatan terlebih dahulu.';
+    invoiceCard.classList.add('hidden');
+    updateSearchButtonState();
+    return;
+  }
+
+  const selectedOption = destinationSelect.selectedOptions[0];
+  const estimatedPrice = selectedOption?.dataset?.price ? Number(selectedOption.dataset.price) : null;
+  const estimatedDuration = selectedOption?.dataset?.duration || '-';
+
+  invoiceOrigin.textContent = origin;
+  invoiceDestination.textContent = destination;
+  invoiceDate.textContent = new Date(departureDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  invoiceDuration.textContent = estimatedDuration;
+
+  // Do not auto-apply promo from URL. Prefill promo input if present and
+  // require the user to click 'Terapkan' to actually apply the discount.
+  invoicePrice.textContent = estimatedPrice ? `Rp ${estimatedPrice.toLocaleString('id-ID')}` : 'Rp -';
+  // Do not prefill promo from URL — promos must be claimed in the account/homepage
+
+  feedback.textContent = '';
+  invoiceCard.classList.remove('hidden');
+}
+
+function hideInvoice() {
+  document.getElementById('invoiceCard').classList.add('hidden');
+}
+
+function confirmInvoice() {
+  hideInvoice();
+  searchBusRoutes();
+}
+
+let selectedRouteForBooking = null;
+
+function openBookingModal(route) {
+  selectedRouteForBooking = route;
+  
+  // Reset promo selection
+  const promoSelect = document.getElementById('invoicePromoSelect');
+  if (promoSelect) {
+    promoSelect.innerHTML = '';
+  }
+  document.getElementById('invoiceFeedback').textContent = '';
+  currentPromoDiscount = 0;
+  
+  const ticketQtySelect = document.getElementById('invoiceTicketQuantity');
+  if (ticketQtySelect) ticketQtySelect.value = "1";
+  
+  // Display route info
+  document.getElementById('invoiceRouteInfo').textContent = `${route.origin} → ${route.destination}`;
+  document.getElementById('invoiceRouteDate').textContent = route.departureDate ? new Date(route.departureDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '-';
+  document.getElementById('invoiceSeatInfo').textContent = 'A1';
+  
+  // Update price display
+  updateInvoicePrices(route.price);
+  
+  // Load user data
+  loadUserDataForInvoice();
+  // Load any server-issued promos claimed by the user
+  loadUserDiscountsForInvoice();
+  
+  document.getElementById('bookingModal').classList.remove('hidden');
+}
+
+function closeBookingModal() {
+  document.getElementById('bookingModal').classList.add('hidden');
+}
+
+async function loadUserDataForInvoice() {
+  try {
+    const response = await fetch('/stitch_busku_ticket_booking_system/backend/api/get_user_data.php', { credentials: 'same-origin' });
+    const result = await response.json();
+    
+    if (result.success && result.data) {
+      document.getElementById('invoicePassengerName').textContent = result.data.full_name || '-';
+      document.getElementById('invoicePassengerEmail').textContent = result.data.email || '-';
+      document.getElementById('invoicePassengerPhone').textContent = result.data.phone || '-';
+    }
+  } catch (error) {
+    console.error('Failed to load user data:', error);
+    document.getElementById('invoiceFeedback').textContent = 'Gagal memuat data pengguna.';
+  }
+}
+
+    async function loadUserDiscountsForInvoice() {
+      const select = document.getElementById('invoicePromoSelect');
+      if (!select) return;
+      select.innerHTML = '';
+      try {
+        const resp = await fetch('/stitch_busku_ticket_booking_system/backend/api/get_user_discounts.php', { credentials: 'same-origin' });
+        const data = await resp.json();
+        if (data.success && data.data && data.data.count > 0) {
+          const placeholder = document.createElement('option');
+          placeholder.value = '';
+          placeholder.textContent = 'Pilih kode promo (opsional)';
+          select.appendChild(placeholder);
+          data.data.discounts.forEach(d => {
+            const opt = document.createElement('option');
+            opt.value = d.promo_code;
+            if (d.discount_type === 'percentage') {
+              opt.textContent = `${d.promo_code} — Diskon ${d.discount_value}%`;
+            } else if (d.discount_type === 'fixed') {
+              opt.textContent = `${d.promo_code} — Potongan Rp ${Number(d.discount_value || d.max_savings).toLocaleString('id-ID')}`;
+            } else {
+              opt.textContent = `${d.promo_code}`;
+            }
+            select.appendChild(opt);
+          });
+
+          const urlParams = new URLSearchParams(window.location.search);
+          const promoToSelect = urlParams.get('promo');
+          if (promoToSelect) {
+            const matchingOption = Array.from(select.options).find(opt => opt.value === promoToSelect);
+            if (matchingOption) {
+              select.value = promoToSelect;
+              await applyPromoCodeInvoice();
+            }
+          }
+        } else {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'Tidak ada promo yang diklaim';
+          select.appendChild(opt);
+        }
+      } catch (e) {
+        console.error('Failed to load user discounts:', e);
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Gagal memuat promo';
+        select.appendChild(opt);
+      }
+    }
+
+let currentPromoDiscount = 0;
+let currentPromoPercent = 0;
+
+async function applyPromoCodeInvoice() {
+  if (!selectedRouteForBooking) return;
+  
+  const promoSelect = document.getElementById('invoicePromoSelect');
+  const promoCode = promoSelect ? promoSelect.value.trim() : '';
+  const feedbackElement = document.getElementById('invoiceFeedback');
+  
+  const qty = parseInt(document.getElementById('invoiceTicketQuantity')?.value || 1);
+  const totalPrice = selectedRouteForBooking.price * qty;
+
+  if (!promoCode) {
+    feedbackElement.textContent = '';
+    currentPromoDiscount = 0;
+    currentPromoPercent = 0;
+    updateInvoicePrices(totalPrice);
+    return;
+  }
+  
+  try {
+    // Build params manually since we use GET
+    const url = new URL('/stitch_busku_ticket_booking_system/backend/api/apply_discount.php', window.location.origin);
+    url.searchParams.append('promo_code', promoCode);
+    url.searchParams.append('original_price', totalPrice);
+    
+    const discountResponse = await fetch(url.toString(), { credentials: 'same-origin' });
+    const discountResult = await discountResponse.json();
+    
+    if (discountResult.success) {
+      currentPromoDiscount = discountResult.data.discount_amount;
+      currentPromoPercent = discountResult.data.discount_percentage || 0;
+      const discountLabel = currentPromoPercent > 0 ? `Diskon ${currentPromoPercent}%` : 'Diskon berhasil diterapkan';
+      feedbackElement.textContent = `✓ ${discountLabel}: Rp ${discountResult.data.discount_amount.toLocaleString('id-ID')}`;
+      updateInvoicePrices(totalPrice);
+    } else {
+      feedbackElement.textContent = discountResult.message || 'Kode promo tidak valid.';
+      currentPromoDiscount = 0;
+      currentPromoPercent = 0;
+      updateInvoicePrices(totalPrice);
+    }
+  } catch (error) {
+    console.error('Failed to apply promo:', error);
+    feedbackElement.textContent = 'Gagal menerapkan kode promo.';
+    currentPromoDiscount = 0;
+    currentPromoPercent = 0;
+  }
+}
+
+function handleQuantityChange() {
+  if (!selectedRouteForBooking) return;
+  const qty = parseInt(document.getElementById('invoiceTicketQuantity')?.value || 1);
+  const totalPrice = selectedRouteForBooking.price * qty;
+  
+  // Update seat text info
+  document.getElementById('invoiceSeatInfo').textContent = qty === 1 ? 'A1' : `A1 - A${qty}`;
+  
+  // Try to re-apply promo or just update prices
+  const promoSelect = document.getElementById('invoicePromoSelect');
+  if (promoSelect && promoSelect.value.trim()) {
+    applyPromoCodeInvoice();
+  } else {
+    updateInvoicePrices(totalPrice);
+  }
+}
+
+function updateInvoicePrices(totalPrice) {
+  const finalPrice = Math.max(0, totalPrice - currentPromoDiscount);
+  const percentText = currentPromoPercent > 0 ? `Diskon ${currentPromoPercent}%` : 'Tanpa diskon';
+  
+  document.getElementById('invoiceTotalPrice').textContent = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+  document.getElementById('invoiceDiscount').textContent = currentPromoDiscount > 0 ? `-Rp ${currentPromoDiscount.toLocaleString('id-ID')}` : 'Rp 0';
+  document.getElementById('invoiceDiscountPercent').textContent = currentPromoPercent > 0 ? percentText : '-';
+  document.getElementById('invoiceFinalPrice').textContent = `Rp ${finalPrice.toLocaleString('id-ID')}`;
+}
+
+async function confirmInvoiceBooking() {
+  if (!selectedRouteForBooking) {
+    return;
+  }
+
+  const feedbackElement = document.getElementById('invoiceFeedback');
+  const promoSelect = document.getElementById('invoicePromoSelect');
+  const promoCode = promoSelect ? (promoSelect.value.trim() || null) : null;
+
+  const qty = parseInt(document.getElementById('invoiceTicketQuantity')?.value || 1);
+  const seatNumbers = [];
+  for (let i = 1; i <= qty; i++) {
+    seatNumbers.push(`A${i}`);
+  }
+
+  const totalPrice = selectedRouteForBooking.price * qty;
+  const finalPrice = Math.max(0, totalPrice - currentPromoDiscount);
+  const payload = {
+    schedule_id: selectedRouteForBooking.id,
+    origin: selectedRouteForBooking.origin,
+    destination: selectedRouteForBooking.destination,
+    departure_date: selectedRouteForBooking.departureDate,
+    departure_time: selectedRouteForBooking.departureTime || '08:00:00',
+    arrival_time: selectedRouteForBooking.arrivalTime || '14:00:00',
+    price: selectedRouteForBooking.price,
+    discount_amount: currentPromoDiscount,
+    final_price: finalPrice,
+    discount_percentage: currentPromoPercent,
+    bus_type: selectedRouteForBooking.bus_type || 'economy',
+    ticket_type: selectedRouteForBooking.ticket_type || 'economy',
+    seat_numbers: seatNumbers,
+    promo_code: promoCode
+  };
+
+  try {
+    const response = await fetch('/stitch_busku_ticket_booking_system/backend/api/create_booking.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload),
+      credentials: 'same-origin'
+    });
+
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      if (response.status === 401) {
+        window.location.href = '/stitch_busku_ticket_booking_system/landing_login_busku/code.html';
+        return;
+      }
+      feedbackElement.textContent = result.message || 'Gagal menyimpan pemesanan. Coba lagi.';
+      return;
+    }
+
+    feedbackElement.textContent = '✓ Pemesanan berhasil! Silakan cek Pesanan Saya.';
+    setTimeout(() => {
+      closeBookingModal();
+      window.location.href = '/stitch_busku_ticket_booking_system/pesanan_saya_busku/code.html';
+    }, 1200);
+  } catch (error) {
+    console.error('Booking submit failed:', error);
+    feedbackElement.textContent = 'Terjadi kesalahan saat menyimpan pemesanan.';
+  }
+}
+
+// Toast Notification Function
+function showToast(message, duration = 3000) {
+  const toastContainer = document.getElementById('toastContainer') || createToastContainer();
+  const toast = document.createElement('div');
+  toast.className = 'bg-surface-container-lowest border border-outline-variant text-on-surface px-lg py-md rounded-xl shadow-lg flex items-center gap-md animate-fadeIn';
+  toast.innerHTML = `
+    <span class="material-symbols-outlined text-secondary">check_circle</span>
+    <span class="font-label-md text-label-md">${message}</span>
+  `;
+  toastContainer.appendChild(toast);
+  
+  setTimeout(() => {
+    toast.classList.add('animate-fadeOut');
+    setTimeout(() => toast.remove(), 300);
+  }, duration);
+}
+
+function createToastContainer() {
+  const container = document.createElement('div');
+  container.id = 'toastContainer';
+  container.className = 'fixed bottom-lg right-lg z-[100] space-y-md flex flex-col max-w-sm';
+  document.body.appendChild(container);
+  return container;
+}
+
+// Add to Favorite Function
+async function addToFavorite(e, origin, destination) {
+  // Prevent click from bubbling to parent which may open booking modal
+  if (e && e.stopPropagation) e.stopPropagation();
+  try {
+    const response = await fetch(`${ENDPOINT_BASE}/add_favorite.php`, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        origin: origin,
+        destination: destination
+      })
+    });
+
+    const result = await response.json();
+    
+    if (response.status === 401) {
+      window.location.href = '/stitch_busku_ticket_booking_system/landing_login_busku/code.html';
+      return;
+    }
+
+    if (result.success || result.message === 'Rute sudah ada di favorit' || response.ok) {
+      // Show success feedback on the clicked button
+      const btn = e.currentTarget || e.target;
+      if (btn) {
+        btn.classList.add('text-error', 'fill-current');
+        btn.disabled = true;
+      }
+      // Show toast notification
+      showToast(`${origin} → ${destination} ditambahkan ke favorit!`);
+      setTimeout(() => {
+        if (btn) {
+          btn.classList.remove('text-error', 'fill-current');
+          btn.disabled = false;
+        }
+      }, 2000);
+    } else {
+      console.warn('Add favorite response:', result);
+    }
+  } catch (error) {
+    console.error('Failed to add favorite:', error);
+  }
+}
+
+function renderCalendar() {
+  const monthYearDisplay = document.getElementById('currentMonthYear');
+  const year = currentCalendarDate.getFullYear();
+  const month = currentCalendarDate.getMonth();
+  monthYearDisplay.textContent = currentCalendarDate.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  const daysInMonth = lastDay.getDate();
+  const startingDayOfWeek = (firstDay.getDay() + 6) % 7;
+
+  const selectedDateStr = document.getElementById('departureDateInput').value;
+  const selectedDate = selectedDateStr ? new Date(selectedDateStr) : null;
+
+  const calendarDaysContainer = document.getElementById('calendarDays');
+  calendarDaysContainer.innerHTML = '';
+
+  for (let i = 0; i < startingDayOfWeek; i++) {
+    const emptyCell = document.createElement('div');
+    calendarDaysContainer.appendChild(emptyCell);
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dayButton = document.createElement('button');
+    const currentDateInLoop = new Date(year, month, day);
+    const dateStr = currentDateInLoop.toISOString().split('T')[0];
+
+    dayButton.className = 'w-8 h-8 rounded-lg text-label-sm font-label-sm transition-all hover:bg-primary-fixed hover:text-on-primary-fixed-variant';
+    dayButton.textContent = day;
+
+    const today = new Date();
+    if (currentDateInLoop.toDateString() === today.toDateString()) {
+      dayButton.classList.add('bg-primary-fixed', 'text-on-primary-fixed-variant', 'font-bold');
+    }
+
+    if (selectedDate && currentDateInLoop.toDateString() === selectedDate.toDateString()) {
+      dayButton.classList.remove('bg-primary-fixed');
+      dayButton.classList.add('bg-secondary-container', 'text-on-secondary-container', 'ring-2', 'ring-secondary');
+    }
+
+    if (currentDateInLoop < today) {
+      dayButton.classList.add('text-on-surface-variant', 'opacity-50', 'cursor-not-allowed');
+      dayButton.disabled = true;
+    } else {
+      dayButton.classList.add('text-on-surface', 'cursor-pointer');
+    }
+
+    dayButton.addEventListener('click', (event) => {
+      event.stopPropagation();
+      document.getElementById('departureDateInput').value = dateStr;
+      updateSelectedDateDisplay(dateStr);
+      renderCalendar();
+      closeCalendarPopup();
+      const origin = document.getElementById('originSelect').value;
+      const destination = document.getElementById('destinationSelect').value;
+      if (origin && destination && dateStr) {
+        setTimeout(() => searchBusRoutes(), 100);
+      }
+    });
+
+    calendarDaysContainer.appendChild(dayButton);
+  }
+}
+
+function updateSelectedDateDisplay(dateStr) {
+  if (!dateStr) {
+    document.getElementById('selectedDateDisplay').textContent = 'Pilih Tanggal';
+    return;
+  }
+
+  const date = new Date(dateStr);
+  const display = date.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  document.getElementById('selectedDateDisplay').textContent = display;
+}
+
+function toggleCalendarPopup() {
+  const popup = document.getElementById('calendarPopup');
+  popup.classList.toggle('hidden');
+  if (!popup.classList.contains('hidden')) {
+    renderCalendar();
+  }
+}
+
+function closeCalendarPopup() {
+  document.getElementById('calendarPopup').classList.add('hidden');
+}
+
+function setupCalendarEventListeners() {
+  document.getElementById('calendarToggle').addEventListener('click', toggleCalendarPopup);
+  document.getElementById('prevMonthBtn').addEventListener('click', () => {
+    currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+    renderCalendar();
+  });
+  document.getElementById('nextMonthBtn').addEventListener('click', () => {
+    currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+    renderCalendar();
+  });
+  
+  document.getElementById('todayBtn').addEventListener('click', () => {
+    const today = new Date();
+    const todayStr = today.toISOString().split('T')[0];
+    document.getElementById('departureDateInput').value = todayStr;
+    updateSelectedDateDisplay(todayStr);
+    currentCalendarDate = new Date(today);
+    renderCalendar();
+    updateSearchButtonState();
+    const origin = document.getElementById('originSelect').value;
+    const destination = document.getElementById('destinationSelect').value;
+    if (origin && destination && todayStr) {
+      setTimeout(() => searchBusRoutes(), 100);
+    }
+  });
+  
+  document.getElementById('clearDateBtn').addEventListener('click', () => {
+    document.getElementById('departureDateInput').value = '';
+    updateSelectedDateDisplay('');
+    renderCalendar();
+    updateSearchButtonState();
+  });
+  
+  // Origin select change event
+  document.getElementById('originSelect').addEventListener('change', (e) => {
+    if (e.target.value) {
+      loadDestinations(e.target.value);
+    } else {
+      document.getElementById('destinationSelect').innerHTML = '<option value="">Pilih Tujuan</option>';
+      document.getElementById('destinationSelect').disabled = true;
+      document.getElementById('recommendationsSection').classList.add('hidden');
+    }
+    updateSearchButtonState();
+  });
+  
+  // Destination select change event
+  document.getElementById('destinationSelect').addEventListener('change', (e) => {
+    updateSearchButtonState();
+    if (e.target.value) {
+      const origin = document.getElementById('originSelect').value;
+      const date = document.getElementById('departureDateInput').value;
+      if (origin && date) {
+        searchBusRoutes();
+      }
+    }
+  });
+  
+  // Close calendar when clicking outside
+  document.addEventListener('click', (e) => {
+    const calendarContainer = document.getElementById('calendarContainer');
+    if (!calendarContainer.contains(e.target)) {
+      closeCalendarPopup();
+    }
+  });
+}
+
+function renderRoutes(routes) {
+  const container = document.getElementById('resultsContainer');
+  const feedback = document.getElementById('searchFeedback');
+  container.innerHTML = '';
+
+  if (!routes || routes.length === 0) {
+    container.innerHTML = '';
+    feedback.textContent = '';
+    return;
+  }
+
+  routes.forEach(route => {
+    const routeElement = document.createElement('div');
+    routeElement.className = 'bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow group';
+    routeElement.innerHTML = `
+      <div class="flex flex-col md:flex-row">
+        <div class="flex-grow p-lg flex flex-col justify-between gap-md">
+          <div class="flex items-center gap-md mb-md">
+            <div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center text-sm font-bold">BUS</div>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">${route.operator}</h3>
+              <span class="inline-flex items-center px-sm py-xs rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-label-sm">${route.bus_type || 'Bus'} • ${route.name}</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-sm md:grid-cols-3 text-center">
+            <div>
+              <p class="font-headline-sm text-headline-sm text-on-surface">${route.departureTime || '00:00'}</p>
+              <p class="text-label-sm font-label-sm text-on-surface-variant">${route.from}</p>
+            </div>
+            <div>
+              <p class="text-label-sm font-label-sm text-outline mb-xs">${route.duration || '-'}</p>
+              <div class="w-full h-[1px] bg-outline-variant relative">
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full border border-primary bg-white"></div>
+                <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-primary"></div>
+              </div>
+              <p class="text-label-sm font-label-sm text-primary mt-xs">Langsung</p>
+            </div>
+            <div>
+              <p class="font-headline-sm text-headline-sm text-on-surface">${route.arrivalTime || '00:00'}</p>
+              <p class="text-label-sm font-label-sm text-on-surface-variant">${route.to}</p>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-dashed-line w-[1px] hidden md:block my-md opacity-30"></div>
+        <div class="w-full md:w-64 p-lg bg-surface-container-low flex flex-col justify-center items-center md:items-end gap-md">
+          <div class="w-full flex justify-end">
+            <button type="button" class="favorite-route-btn material-symbols-outlined text-2xl text-on-surface-variant hover:text-error hover:fill-current transition-colors" title="Pesan Sekarang">favorite</button>
+          </div>
+          <div class="text-center md:text-right">
+            <p class="font-headline-md text-headline-md text-secondary">Rp ${route.price ? route.price.toLocaleString('id-ID') : '0'}</p>
+            <p class="text-label-sm font-label-sm text-on-surface-variant mt-xs">${route.availableSeats || 0} Kursi Tersisa</p>
+          </div>
+          <button type="button" class="order-now-btn w-full inline-flex justify-center bg-secondary-container text-on-secondary-container py-md px-lg rounded-xl font-label-md text-label-md hover:bg-secondary transition-all active:scale-95">
+            Pesan Sekarang
+          </button>
+        </div>
+      </div>
+      <div class="px-lg py-sm bg-surface-container flex flex-col gap-sm border-t border-outline-variant">
+        ${route.schedules && route.schedules.length > 0 ? `
+          <div class="text-on-surface-variant text-label-sm">
+            Jadwal Perjalanan:
+          </div>
+          ${route.schedules.map(schedule => `
+            <div class="grid grid-cols-2 gap-sm text-label-sm text-on-surface-variant">
+              <span>Keberangkatan: ${schedule.departure_time || schedule.departureTime || '-'}</span>
+              <span>Harga: Rp ${schedule.price_economy ? schedule.price_economy.toLocaleString('id-ID') : route.price.toLocaleString('id-ID')}</span>
+            </div>
+          `).join('')}
+        ` : `
+          <div class="rounded-lg bg-surface-container-high p-sm text-center text-label-sm text-on-surface-variant">Tidak ada perjalanan</div>
+        `}
+        <div class="flex gap-md">
+          <span class="flex items-center gap-xs text-label-sm font-label-sm text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">wifi</span> WiFi</span>
+          <span class="flex items-center gap-xs text-label-sm font-label-sm text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">restaurant</span> Snack</span>
+          <span class="flex items-center gap-xs text-label-sm font-label-sm text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">usb</span> USB Port</span>
+        </div>
+      </div>
+    `;
+    container.appendChild(routeElement);
+    // Attach booking handler only to the "Pesan Sekarang" button
+    const orderButton = routeElement.querySelector('.order-now-btn');
+    if (orderButton) {
+      orderButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openBookingModal(route);
+      });
+    }
+    const favoriteButton = routeElement.querySelector('.favorite-route-btn');
+    if (favoriteButton) {
+      favoriteButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        addToFavorite(e, route.from, route.to);
+      });
+    }
+  });
+
+  feedback.textContent = routes.length + ' rute ditemukan.';
+}
+
+async function searchBusRoutes() {
+  const origin = document.getElementById('originSelect').value;
+  const destination = document.getElementById('destinationSelect').value;
+  const departureDate = document.getElementById('departureDateInput').value;
+  const feedback = document.getElementById('searchFeedback');
+  const container = document.getElementById('resultsContainer');
+
+  if (!origin || !destination || !departureDate) {
+    feedback.textContent = 'Silakan pilih asal, tujuan, dan tanggal keberangkatan.';
+    return;
+  }
+
+  feedback.textContent = 'Mencari rute...';
+  container.innerHTML = '<div class="rounded-xl border border-outline-variant bg-surface-container-lowest p-lg text-center text-on-surface-variant">Memuat rute...</div>';
+
+  try {
+    const data = await fetchJson(`/stitch_busku_ticket_booking_system/backend/api/get_routes.php?origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&departure_date=${encodeURIComponent(departureDate)}`);
+    if (!data.success) {
+      container.innerHTML = '<div class="rounded-xl border border-outline-variant bg-surface-container-lowest p-lg text-center text-on-surface-variant">' + data.message + '</div>';
+      feedback.textContent = '';
+      return;
+    }
+    const enrichedRoutes = (data.data.routes || []).map(route => ({
+      ...route,
+      departureDate,
+      origin,
+      destination,
+      ticket_type: route.bus_type && route.bus_type.toLowerCase().includes('executive') ? 'executive' : 'economy'
+    }));
+    renderRoutes(enrichedRoutes);
+  } catch (error) {
+    console.error('Error fetching routes:', error);
+    container.innerHTML = '<div class="rounded-xl border border-outline-variant bg-surface-container-lowest p-lg text-center text-on-surface-variant">Terjadi kesalahan saat memuat rute: ' + error.message + '</div>';
+    feedback.textContent = '';
+  }
+}
+
+function initDarkMode() {
+  const htmlElement = document.documentElement;
+  const darkModeToggle = document.getElementById('darkModeToggleCari');
+  
+  const isDarkMode = localStorage.getItem('darkMode') === 'true';
+  if (isDarkMode) htmlElement.classList.add('dark');
+  
+  function toggleDarkMode() {
+    const isDark = htmlElement.classList.toggle('dark');
+    localStorage.setItem('darkMode', isDark);
+  }
+  
+  if (darkModeToggle) darkModeToggle.addEventListener('click', toggleDarkMode);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  initDarkMode();
+  setupCalendarEventListeners();
+  
+  // Set today as default date
+  const today = new Date();
+  const todayStr = today.toISOString().split('T')[0];
+  document.getElementById('departureDateInput').value = todayStr;
+  updateSelectedDateDisplay(todayStr);
+  currentCalendarDate = new Date(today);  updateSearchButtonState();  
+  // Load origins from API
+  loadOrigins();
+});
+</script>
+</body></html>
+ 
